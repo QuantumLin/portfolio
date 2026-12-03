@@ -26,7 +26,7 @@ function HeroSection() {
     <section
       id="home"
       aria-labelledby="home-title"
-      className="relative isolate flex min-h-dvh items-center overflow-hidden bg-ivory pt-[calc(var(--spacing-nav)+3rem)] pb-20 lg:pt-[calc(var(--spacing-nav)+4rem)]"
+      className="relative isolate flex min-h-dvh items-center overflow-hidden bg-galaxy-deep pt-[calc(var(--spacing-nav)+3rem)] pb-20 lg:pt-[calc(var(--spacing-nav)+4rem)]"
     >
       <HeroBackdrop />
 
@@ -45,7 +45,7 @@ function HeroSection() {
                 same position in every language; the active tagline is centered below it
                 (from md – phones stay left-aligned because the tagline wraps there). */}
             <div className="w-fit max-w-full">
-              <h1 id="home-title" className="font-wonky text-display font-semibold text-galaxy md:text-center">
+              <h1 id="home-title" className="font-wonky text-display font-semibold text-ivory md:text-center">
                 Daniel
                 <br />
                 <span className="text-gradient">Dang</span>
@@ -106,7 +106,7 @@ function Portrait({ label }: { label: string }) {
       {/* Offset frame, rotated against the image */}
       <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 -rotate-5 rounded-3xl border-2 border-teal/60" />
 
-      <div className="relative rounded-3xl bg-ivory p-2 shadow-2xl shadow-galaxy/15 ring-1 ring-galaxy/10">
+      <div className="relative rounded-3xl bg-galaxy p-2 shadow-2xl shadow-galaxy/15 ring-1 ring-galaxy/10">
         <PlaceholderMedia label={label} className="aspect-4/5 rounded-[1.25rem]" />
       </div>
 

@@ -27,9 +27,9 @@ function SkillsSection() {
             // Categories side by side (left/right column) fade in slightly one after the other
             <Reveal key={category.id} delay={0.05 + (index % 2) * 0.1}>
               <section aria-label={category.title[lang]}>
-                <h3 className="mb-6 flex items-center gap-4 text-label text-teal-deep">
+                <h3 className="mb-6 flex items-center gap-4 text-label text-teal-soft">
                   <LangLabel text={category.title} className="text-left" />
-                  <span aria-hidden className="h-px flex-1 bg-galaxy/15" />
+                  <span aria-hidden className="h-px flex-1 bg-galaxy/30" />
                 </h3>
 
                 <ul className="flex flex-wrap gap-x-1 gap-y-5">
@@ -37,10 +37,10 @@ function SkillsSection() {
                     const name = skillName(skill)
                     return (
                       <li key={name.en} className="group flex w-20 flex-col items-center gap-2 md:w-24">
-                        <span className="grid size-10 place-items-center text-galaxy transition duration-300 group-hover:-translate-y-0.5 group-hover:text-violet md:size-11">
+                        <span className="grid size-10 place-items-center text-ivory transition duration-300 group-hover:-translate-y-0.5 group-hover:text-violet md:size-11">
                           <SkillIcon skill={skill} className="size-9 md:size-10" />
                         </span>
-                        <span className="text-center text-xs leading-tight font-medium hyphens-auto text-ink/80 md:text-sm">
+                        <span className="text-center text-xs leading-tight font-medium hyphens-auto text-muted/80 md:text-sm">
                           <LangLabel text={name} />
                         </span>
                       </li>

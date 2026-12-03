@@ -25,7 +25,7 @@ function HeroBackdrop() {
 
       {/* Sparkles (static – continuous twinkling forced large repaints without GPU acceleration) */}
       <Sparkle className="absolute top-[26%] right-[6%] size-6 text-violet" />
-      <Sparkle className="absolute top-[84%] left-[60%] hidden size-4 text-teal lg:block" />
+      <Sparkle className="absolute top-[84%] left-[60%] hidden size-4 text-teal-soft lg:block" />
 
       <HeroSplitDesktop />
     </div>

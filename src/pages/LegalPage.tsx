@@ -20,7 +20,7 @@ function LegalPage({ page }: LegalPageProps) {
   const doc = getLegalDocument(page, lang, contact)
 
   return (
-    <div className="flex min-h-dvh flex-col bg-ivory">
+    <div className="flex min-h-dvh flex-col bg-galaxy-deep">
       <header className="border-b border-line/70">
         <Container className="flex h-(--spacing-nav) items-center justify-between">
           <Logo href="./" />
@@ -39,14 +39,14 @@ function LegalPage({ page }: LegalPageProps) {
               {t.legal.backToPortfolio}
             </a>
 
-            <h1 className="mt-8 text-heading font-semibold text-galaxy">{doc.title}</h1>
+            <h1 className="mt-8 text-heading font-semibold text-ivory">{doc.title}</h1>
             {doc.intro && <p className="mt-4 text-sm text-muted italic">{doc.intro}</p>}
 
             <div className="mt-12 space-y-10">
               {doc.sections.map((section) => (
                 <section key={section.heading}>
-                  <h2 className="font-display text-xl font-semibold text-galaxy md:text-2xl">{section.heading}</h2>
-                  <div className="mt-3 space-y-3 text-base leading-relaxed text-ink/80">
+                  <h2 className="font-display text-xl font-semibold text-ivory md:text-2xl">{section.heading}</h2>
+                  <div className="mt-3 space-y-3 text-base leading-relaxed text-muted/80">
                     {section.paragraphs?.map((paragraph) => (
                       <p key={paragraph}>
                         <RichText text={paragraph} />

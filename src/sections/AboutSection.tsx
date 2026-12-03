@@ -19,13 +19,13 @@ const timeline: { fact: FactKey; current: boolean }[] = [
 /** Text styles of a timeline entry: the current one is larger and more colourful. */
 const entryStyles = {
   current: {
-    label: 'text-teal-deep',
-    title: 'mt-2 text-2xl leading-tight text-galaxy md:text-3xl',
-    detail: 'mt-1.5 text-base text-ink/80',
+    label: 'text-teal-soft',
+    title: 'mt-2 text-2xl leading-tight text-ivory md:text-3xl',
+    detail: 'mt-1.5 text-base text-muted/80',
   },
   past: {
     label: 'text-muted',
-    title: 'mt-1.5 text-lg leading-snug text-galaxy/75',
+    title: 'mt-1.5 text-lg leading-snug text-ivory/75',
     detail: 'mt-0.5 text-sm text-muted',
   },
 }
@@ -55,8 +55,8 @@ function AboutSection() {
               <LangStack itemClassName="self-center">
                 {(tr) => (
                   <>
-                    <p className="font-display text-xl leading-snug font-medium text-galaxy md:text-2xl">{tr.about.lead}</p>
-                    <div className="mt-5 space-y-4 text-base leading-relaxed text-ink/80">
+                    <p className="font-display text-xl leading-snug font-medium text-ivory md:text-2xl">{tr.about.lead}</p>
+                    <div className="mt-5 space-y-4 text-base leading-relaxed text-muted/80">
                       {tr.about.paragraphs.map((paragraph) => (
                         <p key={paragraph}>
                           <RichText text={paragraph} />
@@ -82,7 +82,7 @@ function AboutSection() {
                       {!isLast && (
                         <span
                           aria-hidden
-                          className="absolute top-3 -bottom-[3.75rem] -left-[1.8125rem] w-0.5 rounded-full bg-linear-to-b from-galaxy/20 to-violet"
+                          className="absolute top-3 -bottom-[3.75rem] -left-[1.8125rem] w-0.5 rounded-full bg-linear-to-b from-violet/30 to-teal/30"
                         />
                       )}
                       <TimelineNode current={current} />
@@ -125,7 +125,7 @@ function TimelineNode({ current }: { current: boolean }) {
       </span>
     )
   }
-  return <span aria-hidden className="absolute top-1 -left-9 size-4 rounded-full border-2 border-galaxy/30 bg-ivory" />
+  return <span aria-hidden className="absolute top-1 -left-9 size-4 rounded-full border-2 border-galaxy/30 bg-galaxy-deep" />
 }
 
 export default AboutSection

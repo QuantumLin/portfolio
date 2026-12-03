@@ -77,7 +77,7 @@ function Slideshow({ count, className = '' }: SlideshowProps) {
   }, [step])
 
   return (
-    <div role="region" aria-roledescription="carousel" aria-label={t.projects.modal.gallery} className={`relative bg-sand ${className}`}>
+    <div role="region" aria-roledescription="carousel" aria-label={t.projects.modal.gallery} className={`relative bg-galaxy ${className}`}>
       {/* Track: scroll-snap strip. Touch screens can swipe natively (overflow-x-auto);
           elsewhere only the wheel, buttons and keys move it (scrollTo also works with overflow hidden). */}
       <div
@@ -93,14 +93,14 @@ function Slideshow({ count, className = '' }: SlideshowProps) {
             aria-label={`${i + 1} / ${count}`}
             className="size-full shrink-0 snap-center snap-always"
           >
-            <PlaceholderMedia label={`${t.projects.modal.image} ${i + 1}`} className="size-full rounded-none border-0 bg-sand" />
+            <PlaceholderMedia label={`${t.projects.modal.image} ${i + 1}`} className="size-full rounded-none border-0 bg-galaxy" />
           </div>
         ))}
       </div>
 
       {hasSeveralImages && (
         <>
-          <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-ivory/90 px-3 py-1 font-sans text-xs font-medium text-galaxy tabular-nums">
+          <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-galaxy-deep/95 px-3 py-1 font-sans text-xs font-medium text-ivory tabular-nums">
             {index + 1} / {count}
           </span>
 
@@ -173,7 +173,7 @@ function ArrowButton({ direction, hidden, onClick }: ArrowButtonProps) {
       aria-label={isNext ? t.projects.modal.next : t.projects.modal.previous}
       disabled={hidden}
       onClick={onClick}
-      className={`absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-ivory/90 text-galaxy shadow-md shadow-galaxy/10 transition duration-300 hover:scale-105 hover:bg-ivory ${
+      className={`absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-galaxy-deep/95 text-ivory shadow-md shadow-galaxy/10 transition duration-300 hover:scale-105 hover:bg-galaxy ${
         isNext ? 'right-3 md:right-4' : 'left-3 md:left-4'
       } ${hidden ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
     >

@@ -29,7 +29,7 @@ export function PlaceholderMedia({ label = 'Image', className = '' }: Placeholde
   return (
     <div
       aria-hidden
-      className={`grid place-items-center rounded-2xl border border-galaxy/10 bg-ivory bg-hatch ${className}`}
+      className={`grid place-items-center rounded-2xl border border-galaxy/10 bg-galaxy bg-hatch ${className}`}
     >
       <span className="font-sans text-[0.65rem] tracking-[0.3em] text-muted/70 uppercase">{label}</span>
     </div>

@@ -72,7 +72,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-ivory shadow-2xl shadow-galaxy-deep/30"
+            className="relative flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-galaxy-deep shadow-2xl shadow-galaxy/30"
             initial={{ opacity: 0, y: 32, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.97 }}
@@ -85,7 +85,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
               type="button"
               aria-label={t.projects.modal.close}
               onClick={onClose}
-              className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-ivory/90 text-galaxy shadow-md shadow-galaxy/10 transition hover:rotate-90 hover:bg-ivory"
+              className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-galaxy/90 text-ivory shadow-md shadow-galaxy/10 transition hover:rotate-90 hover:bg-galaxy"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="size-5" aria-hidden>
                 <path d="M18 6 6 18M6 6l12 12" />
@@ -96,7 +96,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {/* Project details (scroll if they don't fit) */}
             <div className="overflow-y-auto px-6 pt-8 pb-10 md:px-10">
-              <h2 id={titleId} className="text-3xl font-semibold text-galaxy md:text-4xl">
+              <h2 id={titleId} className="text-3xl font-semibold text-ivory md:text-4xl">
                 {content?.title[lang] ?? t.projects.placeholderTitle}
               </h2>
 
@@ -107,17 +107,17 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <div className="mt-8 grid gap-8 md:grid-cols-[3fr_2fr] md:gap-10">
                     <div className="space-y-6">
                       <DetailSection title={t.projects.details.description}>
-                        <p className="text-base leading-relaxed text-ink/80">{content.description[lang]}</p>
+                        <p className="text-base leading-relaxed text-muted/80">{content.description[lang]}</p>
                       </DetailSection>
                       <DetailSection title={t.projects.details.role}>
-                        <p className="text-base leading-relaxed text-ink/80">{content.role[lang]}</p>
+                        <p className="text-base leading-relaxed text-muted/80">{content.role[lang]}</p>
                       </DetailSection>
                     </div>
 
                     <DetailSection title={t.projects.details.tech}>
                       <ul className="flex flex-wrap gap-2">
                         {content.tech.map((tech) => (
-                          <li key={tech} className="rounded-full border border-galaxy/15 bg-sand/50 px-3 py-1 font-sans text-sm text-galaxy">
+                          <li key={tech} className="rounded-full border border-galaxy/15 bg-galaxy/50 px-3 py-1 font-sans text-sm text-ivory">
                             {tech}
                           </li>
                         ))}
@@ -141,7 +141,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
 function DetailSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h3 className="mb-2.5 text-label text-teal-deep">{title}</h3>
+      <h3 className="mb-2.5 text-label text-teal-soft">{title}</h3>
       {children}
     </section>
   )

@@ -14,33 +14,32 @@
    Spacing  Tailwind's 4px scale, used in 8px steps (2, 4, 6, 8, 12, 16 …).
    ========================================================================== */
 @theme {
-  /* Surfaces – muted off-whites, easy on the eyes at night */
-  --color-ivory: #dcdce3; /* cool, slightly bluish off-white */
-  --color-sand: #d1c5af;
-  --color-sand-deep: #c8b9a0;
+  /* Dark surfaces – space galaxy theme */
+  --color-ivory: #faf9f6; /* kept for text contrast */
+  --color-sand: #2a2442;
+  --color-sand-deep: #1e1a35;
 
-  /* Home: calm panel behind the text (left half / top when stacked) – the bluish
-     off-white of the sections, slightly deeper towards the bottom right */
-  --color-hero-panel-from: var(--color-ivory);
-  --color-hero-panel-to: #d3d4dd;
+  /* Home: dark galaxy panel */
+  --color-hero-panel-from: var(--color-galaxy);
+  --color-hero-panel-to: #12101c;
 
   /* Ink & lines */
-  --color-ink: #161836;
-  --color-muted: #4a4c66;
-  --color-line: #bfb196;
+  --color-ink: #faf9f6;
+  --color-muted: #a09ab8;
+  --color-line: #2d264a;
 
   /* Accent family (galaxy) */
-  --color-galaxy: #1d2160;
-  --color-galaxy-deep: #0e1133;
-  --color-violet: #6a4bd6;
-  --color-teal: #17a2a0;
-  /* Darker teal for small text (labels) – readable on the sand surfaces */
-  --color-teal-deep: #0a5654;
-  --color-teal-soft: #9fdcd8;
+  --color-galaxy: #1a162e;
+  --color-galaxy-deep: #0e0c1a;
+  --color-violet: #7c5cff;
+  --color-teal: #00c9a7;
+  /* Brighter teal for small text on dark */
+  --color-teal-deep: #00e5b8;
+  --color-teal-soft: #8bf3db;
 
-  /* Section divider (Skills → Projects): beige line + a darker, warmer middle segment */
-  --color-divider: color-mix(in oklab, var(--color-line), var(--color-ink) 12%);
-  --color-divider-accent: color-mix(in oklab, #a8875a, var(--color-ink) 15%);
+  /* Section divider (Skills → Projects): galaxy line + violet accent */
+  --color-divider: color-mix(in oklab, var(--color-line), var(--color-violet) 30%);
+  --color-divider-accent: color-mix(in oklab, var(--color-violet), var(--color-teal) 40%);
 
   /* Fonts */
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -96,37 +95,33 @@
   -webkit-box-decoration-break: clone;
 }
 
-/* Hero background: layered galaxy glows over a warm ivory → lavender base */
+/* Hero background: layered galaxy glows over dark space base */
 @utility bg-hero-mesh {
-  background-color: var(--color-ivory);
+  background-color: var(--color-galaxy-deep);
   background-image:
-    radial-gradient(55% 60% at 90% 8%, color-mix(in oklab, var(--color-violet) 36%, transparent), transparent 70%),
-    radial-gradient(45% 50% at 68% 72%, color-mix(in oklab, var(--color-galaxy) 16%, transparent), transparent 70%),
-    radial-gradient(42% 52% at 62% 100%, color-mix(in oklab, var(--color-teal) 30%, transparent), transparent 70%),
-    linear-gradient(165deg, #d7d5e0 35%, #cac5da 100%);
+    radial-gradient(55% 60% at 90% 8%, color-mix(in oklab, var(--color-violet) 40%, transparent), transparent 70%),
+    radial-gradient(45% 50% at 68% 72%, color-mix(in oklab, var(--color-galaxy) 50%, transparent), transparent 70%),
+    radial-gradient(42% 52% at 62% 100%, color-mix(in oklab, var(--color-teal) 35%, transparent), transparent 70%),
+    linear-gradient(165deg, #0f0d1a 35%, #1a162e 100%);
 }
 
-/* Light section surface: ivory with one even, corner-to-corner wash from a
-   violet tint (top right) to a teal tint (bottom left) – a quiet echo of the
-   hero colours. Adjust the strength via the two percentages. */
+/* Dark section surface: galaxy with subtle violet/teal wash */
 @utility bg-ivory-wash {
-  background-color: var(--color-ivory);
+  background-color: var(--color-galaxy);
   background-image: linear-gradient(
     to bottom left,
-    color-mix(in oklab, var(--color-violet) 6%, transparent),
-    color-mix(in oklab, var(--color-teal) 5%, transparent)
+    color-mix(in oklab, var(--color-violet) 12%, transparent),
+    color-mix(in oklab, var(--color-teal) 10%, transparent)
   );
 }
 
-/* Mirrored variant for a light section directly below another one: teal top
-   left, violet bottom right. Corner-to-corner gradients put exactly the 50 %
-   mix in the other two corners, so the colours meet seamlessly at the edge. */
+/* Mirrored variant for dark section directly below another one */
 @utility bg-ivory-wash-flip {
-  background-color: var(--color-ivory);
+  background-color: var(--color-galaxy-deep);
   background-image: linear-gradient(
     to bottom right,
-    color-mix(in oklab, var(--color-teal) 5%, transparent),
-    color-mix(in oklab, var(--color-violet) 6%, transparent)
+    color-mix(in oklab, var(--color-teal) 10%, transparent),
+    color-mix(in oklab, var(--color-violet) 12%, transparent)
   );
 }
 
@@ -147,7 +142,7 @@
 
 /* Subtle dot grid used as background texture */
 @utility bg-dot-grid {
-  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-galaxy) 30%, transparent) 1px, transparent 1.5px);
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-violet) 15%, transparent) 1px, transparent 1.5px);
   background-size: 24px 24px;
 }
 
@@ -155,14 +150,14 @@
 @utility bg-hatch {
   background-image: repeating-linear-gradient(
     -45deg,
-    color-mix(in oklab, var(--color-galaxy) 7%, transparent) 0 1px,
+    color-mix(in oklab, var(--color-violet) 10%, transparent) 0 1px,
     transparent 1px 10px
   );
 }
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
@@ -189,7 +184,7 @@
   }
 
   body {
-    @apply bg-ivory font-sans text-ink antialiased;
+    @apply bg-galaxy-deep font-sans text-ivory antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -205,7 +200,7 @@
   }
 
   ::selection {
-    @apply bg-violet/20 text-galaxy-deep;
+    @apply bg-violet/30 text-ivory;
   }
 
   :focus-visible {

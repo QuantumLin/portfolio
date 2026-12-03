@@ -14,9 +14,9 @@ const IDLE_TIMEOUT = 2000 // ms without activity before the nav fades out
 
 /** Look of a node: the active one is a diamond, sections above it are filled, the rest are rings. */
 const nodeStyles = {
-  active: 'rotate-45 rounded-[3px] border-violet bg-ivory',
+  active: 'rotate-45 rounded-[3px] border-violet bg-galaxy-deep',
   passed: 'border-teal bg-teal',
-  upcoming: 'border-galaxy/30 bg-ivory group-hover:border-violet',
+  upcoming: 'border-galaxy/30 bg-galaxy-deep group-hover:border-violet',
 }
 
 /**
@@ -53,7 +53,7 @@ function SideNav({ active, visible }: SideNavProps) {
         >
           <div className="relative">
             {/* Track */}
-            <span aria-hidden className="absolute inset-y-0 left-[7px] w-px bg-galaxy/15" />
+            <span aria-hidden className="absolute inset-y-0 left-[7px] w-px bg-galaxy/30" />
             {/* Progress: full-length line scaled from the top. Animating a transform
                 (instead of height) needs no layout measurement – Motion would otherwise
                 reset the scroll position and cancel smooth in-page scrolling. */}
@@ -87,8 +87,8 @@ function SideNav({ active, visible }: SideNavProps) {
                       <span
                         // Labels show on hover/focus; the active one stays visible only on
                         // very wide screens where the gutter has room for it.
-                        className={`rounded-full bg-ivory/95 px-2.5 py-1 whitespace-nowrap text-label shadow-sm shadow-galaxy/5 transition-all duration-300 ${
-                          isActive ? 'text-galaxy 2xl:translate-x-0 2xl:opacity-100' : 'text-muted'
+                        className={`rounded-full bg-galaxy-deep/95 px-2.5 py-1 whitespace-nowrap text-label shadow-sm shadow-galaxy/10 transition-all duration-300 ${
+                          isActive ? 'text-ivory 2xl:translate-x-0 2xl:opacity-100' : 'text-muted'
                         } -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100`}
                       >
                         {t.nav[id]}
