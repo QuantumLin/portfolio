@@ -19,7 +19,6 @@ const en = {
   nav: {
     home: 'Home',
     about: 'About',
-    skills: 'Skills',
     projects: 'Projects',
     contact: 'Contact',
   } satisfies Record<SectionId, string>,
@@ -41,11 +40,12 @@ const en = {
   },
   about: {
     title: 'About me',
-    lead: 'I’m Daniel Dang – part developer, part designer, part media maker.',
+    lead: "I'm Daniel Dang – part developer, part designer, part media maker.",
     paragraphs: [
       'I trained as an **IT specialist in application development** and am now studying **Audiovisual Media (B.Eng.)** in Stuttgart – adding design, image, sound and storytelling to the mix.',
       'Every step of a project shapes the final result, so I care about how things look and feel as much as how they work. Take a look at my [projects](#projects) or [find me](#contact).',
     ],
+    skillsTitle: 'Technical Skills',
     facts: {
       studying: {
         label: 'Studying',
@@ -60,9 +60,6 @@ const en = {
         period: '2022 – 2025',
       },
     },
-  },
-  skills: {
-    title: 'Technical Skills',
   },
   projects: {
     title: 'Projects',
@@ -110,7 +107,6 @@ const de: Translation = {
   nav: {
     home: 'Start',
     about: 'Über mich',
-    skills: 'Skills',
     projects: 'Projekte',
     contact: 'Kontakt',
   },
@@ -137,6 +133,7 @@ const de: Translation = {
       'Nach meiner Ausbildung zum **Fachinformatiker für Anwendungsentwicklung** studiere ich jetzt **Audiovisuelle Medien (B.Eng.)** in Stuttgart – dazu kommen Gestaltung, Bild, Ton und Storytelling.',
       'Jeder Schritt eines Projekts prägt das Endergebnis. Deshalb achte ich genauso darauf, wie etwas aussieht und sich anfühlt, wie darauf, dass es funktioniert. Schau dir meine [Projekte](#projects) an oder [nimm Kontakt auf](#contact).',
     ],
+    skillsTitle: 'Technische Skills',
     facts: {
       studying: {
         label: 'Studium',
@@ -152,9 +149,6 @@ const de: Translation = {
         period: '2022 – 2025',
       },
     },
-  },
-  skills: {
-    title: 'Technische Skills',
   },
   projects: {
     title: 'Projekte',
