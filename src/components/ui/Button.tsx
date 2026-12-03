@@ -10,7 +10,8 @@ const base =
 
 const variants = {
   primary: 'bg-violet text-bright shadow-lg shadow-violet/30 hover:-translate-y-0.5 hover:bg-teal hover:text-bright',
-  outline: 'border-2 border-violet/60 text-violet hover:bg-violet hover:text-bright',
+  outline:
+    'border-2 border-pink-500/80 text-pink-300 hover:border-pink-400 hover:bg-linear-to-r hover:from-pink-500 hover:to-purple-600 hover:text-bright shadow-md shadow-pink-500/20 hover:shadow-pink-500/40 hover:-translate-y-0.5',
 } as const
 
 /** Link styled as a button – the site's call-to-action element. */

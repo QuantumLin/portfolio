@@ -29,7 +29,7 @@ function ProjectCard({ title, thumbnailLabel, onOpen }: ProjectCardProps) {
       </div>
       <LangStack className="px-2 pt-4 pb-2" itemClassName="self-center">
         {(_, lang) => (
-          <h3 className="font-display text-xl font-semibold text-ivory md:text-2xl">
+          <h3 className="font-display text-xl font-semibold text-bright md:text-2xl">
             <button
               type="button"
               aria-haspopup="dialog"

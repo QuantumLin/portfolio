@@ -37,10 +37,10 @@ function SkillsSection() {
                     const name = skillName(skill)
                     return (
                       <li key={name.en} className="group flex w-20 flex-col items-center gap-2 md:w-24">
-                        <span className="grid size-10 place-items-center text-ivory transition duration-300 group-hover:-translate-y-0.5 group-hover:text-violet md:size-11">
+                        <span className="grid size-10 place-items-center text-bright transition duration-300 group-hover:-translate-y-0.5 group-hover:text-violet md:size-11">
                           <SkillIcon skill={skill} className="size-9 md:size-10" />
                         </span>
-                        <span className="text-center text-xs leading-tight font-medium hyphens-auto text-muted/95 md:text-sm">
+                        <span className="text-center text-xs leading-tight font-medium hyphens-auto text-muted/90 md:text-sm">
                           <LangLabel text={name} />
                         </span>
                       </li>

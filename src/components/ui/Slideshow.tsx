@@ -100,7 +100,7 @@ function Slideshow({ count, className = '' }: SlideshowProps) {
 
       {hasSeveralImages && (
         <>
-          <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-galaxy-deep/95 px-3 py-1 font-sans text-xs font-medium text-ivory tabular-nums">
+          <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-galaxy-deep/95 px-3 py-1 font-sans text-xs font-medium text-bright tabular-nums">
             {index + 1} / {count}
           </span>
 
@@ -134,7 +134,7 @@ function BrowseHint({ visible, touch }: { visible: boolean; touch: boolean }) {
   return (
     <span
       aria-hidden
-      className={`pointer-events-none absolute bottom-12 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-galaxy/85 px-4 py-2 font-sans text-xs font-medium whitespace-nowrap text-ivory transition-opacity duration-500 ${
+      className={`pointer-events-none absolute bottom-12 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-galaxy/85 px-4 py-2 font-sans text-xs font-medium whitespace-nowrap text-bright transition-opacity duration-500 ${
         visible ? 'opacity-100' : 'opacity-0'
       }`}
     >
@@ -173,7 +173,7 @@ function ArrowButton({ direction, hidden, onClick }: ArrowButtonProps) {
       aria-label={isNext ? t.projects.modal.next : t.projects.modal.previous}
       disabled={hidden}
       onClick={onClick}
-      className={`absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-galaxy-deep/95 text-ivory shadow-md shadow-galaxy/10 transition duration-300 hover:scale-105 hover:bg-galaxy ${
+      className={`absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-galaxy-deep/95 text-bright shadow-md shadow-galaxy/10 transition duration-300 hover:scale-105 hover:bg-galaxy ${
         isNext ? 'right-3 md:right-4' : 'left-3 md:left-4'
       } ${hidden ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
     >

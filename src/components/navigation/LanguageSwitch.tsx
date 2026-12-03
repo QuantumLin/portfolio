@@ -24,10 +24,10 @@ function LanguageSwitch({ className = '' }: { className?: string }) {
           isDe ? 'translate-x-full' : 'translate-x-0'
         }`}
       />
-      <span aria-hidden className={`relative z-10 text-center transition-colors duration-300 ${isDe ? 'text-muted/60' : 'text-galaxy-deep'}`}>
+      <span aria-hidden className={`relative z-10 text-center transition-colors duration-300 ${isDe ? 'text-muted/70' : 'text-galaxy-deep'}`}>
         en
       </span>
-      <span aria-hidden className={`relative z-10 text-center transition-colors duration-300 ${isDe ? 'text-galaxy-deep' : 'text-muted/60'}`}>
+      <span aria-hidden className={`relative z-10 text-center transition-colors duration-300 ${isDe ? 'text-galaxy-deep' : 'text-muted/70'}`}>
         de
       </span>
     </button>

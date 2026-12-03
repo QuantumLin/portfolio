@@ -19,14 +19,14 @@ const timeline: { fact: FactKey; current: boolean }[] = [
 /** Text styles of a timeline entry: the current one is larger and more colourful. */
 const entryStyles = {
   current: {
-    label: 'text-teal-soft',
+    label: 'text-pink-300 font-medium tracking-wide',
     title: 'mt-2 text-2xl leading-tight text-bright md:text-3xl',
-    detail: 'mt-1.5 text-base text-muted/90',
+    detail: 'mt-1.5 text-base text-pink-100/90',
   },
   past: {
-    label: 'text-muted/90',
-    title: 'mt-1.5 text-lg leading-snug text-bright/85',
-    detail: 'mt-0.5 text-sm text-muted/90',
+    label: 'text-pink-400/80',
+    title: 'mt-1.5 text-lg leading-snug text-bright/90',
+    detail: 'mt-0.5 text-sm text-pink-200/80',
   },
 }
 
@@ -43,7 +43,7 @@ function AboutSection() {
   const { t } = useLanguage()
 
   return (
-    <Section id="about" tone="sand" compact>
+    <Section id="about" tone="purple-pink" compact>
       <Container>
         <Grid className="items-center gap-y-12">
           <div className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-5 lg:col-start-7 lg:row-start-1">
@@ -55,8 +55,8 @@ function AboutSection() {
               <LangStack itemClassName="self-center">
                 {(tr) => (
                   <>
-                    <p className="font-display text-xl leading-snug font-medium text-bright md:text-2xl">{tr.about.lead}</p>
-                    <div className="mt-5 space-y-4 text-base leading-relaxed text-muted/90">
+                    <p className="font-display text-xl leading-snug font-medium text-pink-200 md:text-2xl">{tr.about.lead}</p>
+                    <div className="mt-5 space-y-4 text-base leading-relaxed text-pink-100/90">
                       {tr.about.paragraphs.map((paragraph) => (
                         <p key={paragraph}>
                           <RichText text={paragraph} />
@@ -82,7 +82,7 @@ function AboutSection() {
                       {!isLast && (
                         <span
                           aria-hidden
-                          className="absolute top-3 -bottom-[3.75rem] -left-[1.8125rem] w-0.5 rounded-full bg-linear-to-b from-violet/30 to-teal/30"
+                          className="absolute top-3 -bottom-[3.75rem] -left-[1.8125rem] w-0.5 rounded-full bg-linear-to-b from-pink-500/80 via-fuchsia-500/80 to-purple-500/80 shadow-[0_0_8px_rgba(236,72,153,0.4)]"
                         />
                       )}
                       <TimelineNode current={current} />
@@ -119,13 +119,13 @@ function TimelineNode({ current }: { current: boolean }) {
     return (
       <span
         aria-hidden
-        className="absolute top-0.5 -left-10 grid size-6 place-items-center rounded-full bg-gradient-galaxy shadow-[0_0_0_6px] shadow-violet/15"
+        className="absolute top-0.5 -left-10 grid size-6 place-items-center rounded-full bg-linear-to-r from-pink-500 to-fuchsia-500 shadow-[0_0_12px_rgba(236,72,153,0.6)] ring-4 ring-pink-500/20"
       >
-        <span className="size-2 rounded-full bg-ivory" />
+        <span className="size-2 rounded-full bg-bright" />
       </span>
     )
   }
-  return <span aria-hidden className="absolute top-1 -left-9 size-4 rounded-full border-2 border-galaxy/30 bg-galaxy-deep" />
+  return <span aria-hidden className="absolute top-1 -left-9 size-4 rounded-full border-2 border-pink-500/50 bg-[#1e0828]" />
 }
 
 export default AboutSection

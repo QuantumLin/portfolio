@@ -110,7 +110,7 @@ function Portrait({ label }: { label: string }) {
         <PlaceholderMedia label={label} className="aspect-4/5 rounded-[1.25rem]" />
       </div>
 
-      <div className="absolute -bottom-6 -left-6 -rotate-8 rounded-xl bg-galaxy px-4 py-3 font-sans text-xs font-semibold tracking-[0.2em] text-ivory uppercase shadow-lg shadow-galaxy/30">
+      <div className="absolute -bottom-6 -left-6 -rotate-8 rounded-xl bg-galaxy px-4 py-3 font-sans text-xs font-semibold tracking-[0.2em] text-bright uppercase shadow-lg shadow-galaxy/30">
         <span className="text-teal-soft">{'</>'}</span> Dev
       </div>
     </div>

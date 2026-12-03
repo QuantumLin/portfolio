@@ -52,7 +52,7 @@ function Navbar({ active }: NavbarProps) {
                     href={`#${id}`}
                     aria-current={isActive ? 'location' : undefined}
                     className={`relative block px-3 py-2 font-sans text-base font-medium transition-colors lg:px-4 ${
-                      isActive ? 'text-ivory' : 'text-muted/80 hover:text-violet'
+                      isActive ? 'text-bright' : 'text-muted/90 hover:text-violet'
                     }`}
                   >
                     {t.nav[id]}
@@ -98,7 +98,7 @@ function Navbar({ active }: NavbarProps) {
                     onClick={() => setMenuOpen(false)}
                     aria-current={id === active ? 'location' : undefined}
                     className={`flex items-baseline gap-4 py-3 font-display text-3xl font-medium ${
-                      id === active ? 'text-ivory' : 'text-muted/80'
+                      id === active ? 'text-bright' : 'text-muted/90'
                     }}`}
                   >
                     {/* "01", "02", … */}
@@ -127,7 +127,7 @@ function MenuButton({ open, onToggle }: MenuButtonProps) {
   return (
     <button
       type="button"
-      className="grid size-10 place-items-center rounded-full text-ivory md:hidden"
+      className="grid size-10 place-items-center rounded-full text-bright md:hidden"
       aria-expanded={open}
       aria-controls="mobile-menu"
       aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}

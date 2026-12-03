@@ -88,7 +88,7 @@ function SideNav({ active, visible }: SideNavProps) {
                         // Labels show on hover/focus; the active one stays visible only on
                         // very wide screens where the gutter has room for it.
                         className={`rounded-full bg-galaxy-deep/95 px-2.5 py-1 whitespace-nowrap text-label shadow-sm shadow-galaxy/10 transition-all duration-300 ${
-                          isActive ? 'text-ivory 2xl:translate-x-0 2xl:opacity-100' : 'text-muted'
+                          isActive ? 'text-bright 2xl:translate-x-0 2xl:opacity-100' : 'text-muted/90'
                         } -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100`}
                       >
                         {t.nav[id]}

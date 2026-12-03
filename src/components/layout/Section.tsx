@@ -7,7 +7,7 @@ type SectionProps = {
    * Surface: ivory (light, faint violet/teal tint), sand (warm) or ivory-flip
    * (mirrored tint, for a light section directly below another light one).
    */
-  tone: 'ivory' | 'ivory-flip' | 'sand'
+  tone: 'ivory' | 'ivory-flip' | 'sand' | 'purple-pink' | 'purple-pink-flip'
   /** Use tighter vertical padding (for non-home sections) */
   compact?: boolean
   children: ReactNode
@@ -18,6 +18,8 @@ const tones = {
   ivory: 'bg-ivory-wash',
   'ivory-flip': 'bg-ivory-wash-flip',
   sand: 'bg-linear-to-b from-sand to-sand-deep',
+  'purple-pink': 'bg-purple-pink-wash',
+  'purple-pink-flip': 'bg-purple-pink-wash-flip',
 } as const
 
 /**

@@ -33,7 +33,7 @@ function LegalPage({ page }: LegalPageProps) {
           <article className="mx-auto max-w-3xl">
             <a
               href="./"
-              className="inline-flex items-center gap-2 font-sans text-sm font-medium text-muted transition-colors hover:text-violet"
+              className="inline-flex items-center gap-2 font-sans text-sm font-medium text-muted/90 transition-colors hover:text-violet"
             >
               <span aria-hidden>←</span>
               {t.legal.backToPortfolio}
@@ -66,7 +66,7 @@ function LegalPage({ page }: LegalPageProps) {
               ))}
             </div>
 
-            <p className="mt-14 border-t border-line pt-6 text-sm text-muted">
+            <p className="mt-14 border-t border-line pt-6 text-sm text-muted/90">
               {t.legal.lastUpdated}: {doc.updated}
             </p>
           </article>

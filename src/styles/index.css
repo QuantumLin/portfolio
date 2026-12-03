@@ -23,9 +23,14 @@
   --color-hero-panel-from: var(--color-galaxy);
   --color-hero-panel-to: #12101c;
 
+  /* Purple / Pink theme accents */
+  --color-pink-soft: #f472b6;
+  --color-pink-bright: #ec4899;
+  --color-fuchsia-soft: #e879f9;
+
   /* Ink & lines */
   --color-ink: #faf9f6;
-  --color-muted: #a09ab8;
+  --color-muted: #c8c3e0; /* brighter muted for better readability on dark */
   --color-bright: #ffffff; /* pure white for maximum contrast on dark */
   --color-line: #2d264a;
 
@@ -124,6 +129,23 @@
     color-mix(in oklab, var(--color-teal) 10%, transparent),
     color-mix(in oklab, var(--color-violet) 12%, transparent)
   );
+}
+
+/* Vibrant Purple/Pink section background washes */
+@utility bg-purple-pink-wash {
+  background-color: #190926;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in oklab, #d946ef 28%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, color-mix(in oklab, #ec4899 24%, transparent), transparent 70%),
+    linear-gradient(to bottom, #1f0b2f, #140720);
+}
+
+@utility bg-purple-pink-wash-flip {
+  background-color: #160722;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 20% 0%, color-mix(in oklab, #ec4899 26%, transparent), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 80% 80%, color-mix(in oklab, #a855f7 28%, transparent), transparent 70%),
+    linear-gradient(to bottom, #160722, #210a33);
 }
 
 /* Divider line that fades out to the left (mirror it with -scale-x-100 for the right half).
