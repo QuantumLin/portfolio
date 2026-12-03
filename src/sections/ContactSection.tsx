@@ -49,19 +49,19 @@ function ContactSection() {
     // the navigation can put its top edge right below the navbar. lvh = largest
     // viewport height (mobile address bar hidden), so it also holds on phones.
     // --footer-height is set by the Footer component.
-    <Section id="contact" tone="sand" compact>
+    <Section id="contact" tone="ivory-flip" compact>
       <Container>
         <Grid className="items-center gap-y-12">
           <Reveal className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-5 lg:col-start-2">
             <SectionHeading id="contact" title={t.contact.title} />
             <LangStack className="mt-6" itemClassName="self-center">
-              {(tr) => <p className="text-base leading-relaxed text-muted/80 md:text-lg">{tr.contact.intro}</p>}
+              {(tr) => <p className="text-base leading-relaxed text-muted/90 md:text-lg">{tr.contact.intro}</p>}
             </LangStack>
           </Reveal>
 
           {channels.length > 0 && (
             <Reveal delay={0.1} className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-5 lg:col-start-7 xl:col-span-4 xl:col-start-8">
-              <ul className="divide-y divide-galaxy/20 border-y border-galaxy/20">
+              <ul className="divide-y divide-violet/30 border-y border-violet/30">
                 {channels.map(({ key, href, display, external }) => (
                   <li key={key}>
                     <a href={href} {...(external ? externalLinkProps : {})} className="group flex items-center py-5">
@@ -69,13 +69,13 @@ function ContactSection() {
                       <span className="flex min-w-0 items-center gap-4 transition-transform duration-300 group-hover:translate-x-1.5">
                         <span
                           aria-hidden
-                          className="grid size-11 shrink-0 place-items-center rounded-xl bg-galaxy/50 text-galaxy shadow-sm shadow-galaxy/5 ring-1 ring-galaxy/10 transition duration-300 group-hover:bg-galaxy group-hover:text-ivory"
+                          className="grid size-11 shrink-0 place-items-center rounded-xl bg-violet/20 text-violet shadow-sm shadow-violet/10 ring-1 ring-violet/20 transition duration-300 group-hover:bg-violet/40 group-hover:text-galaxy-deep"
                         >
                           <ContactIcon channel={key} />
                         </span>
                         <span className="flex min-w-0 flex-col gap-1">
                           <span className="text-label text-teal-soft">{t.contact.channels[key]}</span>
-                          <span className="truncate font-display text-base font-semibold text-ivory sm:text-lg">{display}</span>
+                          <span className="truncate font-display text-base font-semibold text-bright sm:text-lg">{display}</span>
                         </span>
                       </span>
                     </a>

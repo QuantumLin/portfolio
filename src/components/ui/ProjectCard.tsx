@@ -19,9 +19,9 @@ type ProjectCardProps = {
  */
 function ProjectCard({ title, thumbnailLabel, onOpen }: ProjectCardProps) {
   return (
-    <article className="group relative h-full cursor-pointer rounded-3xl border border-galaxy/10 bg-galaxy/50 p-3 shadow-sm shadow-galaxy/5 transition duration-300 ease-out hover:scale-[1.03] hover:shadow-2xl hover:shadow-galaxy/15 has-[:focus-visible]:scale-[1.03] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-violet motion-reduce:hover:scale-100">
+    <article className="group relative h-full cursor-pointer rounded-3xl border-2 border-violet/20 bg-galaxy-deep/60 p-3 shadow-sm shadow-galaxy/10 transition duration-300 ease-out hover:scale-[1.03] hover:border-violet/40 hover:shadow-2xl hover:shadow-violet/20 has-[:focus-visible]:scale-[1.03] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-violet motion-reduce:hover:scale-100">
       <div className="relative overflow-hidden rounded-2xl">
-        <PlaceholderMedia label={thumbnailLabel} className="aspect-16/10 rounded-2xl bg-galaxy/60" />
+        <PlaceholderMedia label={thumbnailLabel} className="aspect-16/10 rounded-2xl bg-galaxy/40" />
         <span
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-galaxy transition-transform duration-500 group-hover:scale-x-100"

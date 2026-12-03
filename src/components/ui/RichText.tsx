@@ -18,7 +18,7 @@ function RichText({ text }: RichTextProps) {
   const parts = text.split(MARKUP).map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={i} className="font-medium text-ivory">
+        <strong key={i} className="font-medium text-bright">
           {part.slice(2, -2)}
         </strong>
       )

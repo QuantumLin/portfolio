@@ -45,7 +45,7 @@ function HeroSection() {
                 same position in every language; the active tagline is centered below it
                 (from md – phones stay left-aligned because the tagline wraps there). */}
             <div className="w-fit max-w-full">
-              <h1 id="home-title" className="font-wonky text-display font-semibold text-ivory md:text-center">
+              <h1 id="home-title" className="font-wonky text-display font-semibold text-bright md:text-center">
                 Daniel
                 <br />
                 <span className="text-gradient">Dang</span>
@@ -53,7 +53,7 @@ function HeroSection() {
 
               <LangStack className="mt-8 max-w-xl" itemClassName="md:justify-self-center md:text-center">
                 {(tr) => (
-                  <p className="text-lg leading-relaxed text-balance text-muted md:text-xl">
+                  <p className="text-lg leading-relaxed text-balance text-muted/90 md:text-xl">
                     <RichText text={tr.hero.tagline} />
                   </p>
                 )}

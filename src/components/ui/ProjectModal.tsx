@@ -96,28 +96,28 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {/* Project details (scroll if they don't fit) */}
             <div className="overflow-y-auto px-6 pt-8 pb-10 md:px-10">
-              <h2 id={titleId} className="text-3xl font-semibold text-ivory md:text-4xl">
+              <h2 id={titleId} className="text-3xl font-semibold text-bright md:text-4xl">
                 {content?.title[lang] ?? t.projects.placeholderTitle}
               </h2>
 
               {content ? (
                 <>
-                  <p className="mt-3 font-sans text-sm text-muted">{content.meta[lang]}</p>
+                  <p className="mt-3 font-sans text-sm text-muted/90">{content.meta[lang]}</p>
 
                   <div className="mt-8 grid gap-8 md:grid-cols-[3fr_2fr] md:gap-10">
                     <div className="space-y-6">
                       <DetailSection title={t.projects.details.description}>
-                        <p className="text-base leading-relaxed text-muted/80">{content.description[lang]}</p>
+                        <p className="text-base leading-relaxed text-muted/90">{content.description[lang]}</p>
                       </DetailSection>
                       <DetailSection title={t.projects.details.role}>
-                        <p className="text-base leading-relaxed text-muted/80">{content.role[lang]}</p>
+                        <p className="text-base leading-relaxed text-muted/90">{content.role[lang]}</p>
                       </DetailSection>
                     </div>
 
                     <DetailSection title={t.projects.details.tech}>
                       <ul className="flex flex-wrap gap-2">
                         {content.tech.map((tech) => (
-                          <li key={tech} className="rounded-full border border-galaxy/15 bg-galaxy/50 px-3 py-1 font-sans text-sm text-ivory">
+                          <li key={tech} className="rounded-full border border-violet/20 bg-violet/10 px-3 py-1 font-sans text-sm text-bright/90">
                             {tech}
                           </li>
                         ))}

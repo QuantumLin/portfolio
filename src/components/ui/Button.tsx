@@ -9,8 +9,8 @@ const base =
   'group inline-flex h-12 items-center gap-3 rounded-full px-6 font-sans text-sm font-semibold transition duration-300'
 
 const variants = {
-  primary: 'bg-galaxy text-ivory shadow-lg shadow-galaxy/20 hover:-translate-y-0.5 hover:bg-violet',
-  outline: 'border border-galaxy/25 text-ivory hover:border-teal hover:text-teal-soft',
+  primary: 'bg-violet text-bright shadow-lg shadow-violet/30 hover:-translate-y-0.5 hover:bg-teal hover:text-bright',
+  outline: 'border-2 border-violet/60 text-violet hover:bg-violet hover:text-bright',
 } as const
 
 /** Link styled as a button – the site's call-to-action element. */

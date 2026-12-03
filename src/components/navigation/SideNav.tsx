@@ -14,9 +14,9 @@ const IDLE_TIMEOUT = 2000 // ms without activity before the nav fades out
 
 /** Look of a node: the active one is a diamond, sections above it are filled, the rest are rings. */
 const nodeStyles = {
-  active: 'rotate-45 rounded-[3px] border-violet bg-galaxy-deep',
-  passed: 'border-teal bg-teal',
-  upcoming: 'border-galaxy/30 bg-galaxy-deep group-hover:border-violet',
+  active: 'rotate-45 rounded-[3px] border-2 border-violet bg-violet',
+  passed: 'border-2 border-teal bg-teal',
+  upcoming: 'border-2 border-violet/40 bg-galaxy-deep group-hover:border-violet group-hover:bg-violet/20',
 }
 
 /**
@@ -53,7 +53,7 @@ function SideNav({ active, visible }: SideNavProps) {
         >
           <div className="relative">
             {/* Track */}
-            <span aria-hidden className="absolute inset-y-0 left-[7px] w-px bg-galaxy/30" />
+            <span aria-hidden className="absolute inset-y-0 left-[7px] w-px bg-violet/40" />
             {/* Progress: full-length line scaled from the top. Animating a transform
                 (instead of height) needs no layout measurement – Motion would otherwise
                 reset the scroll position and cancel smooth in-page scrolling. */}

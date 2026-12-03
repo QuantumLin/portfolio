@@ -15,19 +15,19 @@ function LanguageSwitch({ className = '' }: { className?: string }) {
       aria-checked={isDe}
       aria-label={t.a11y.languageSwitch}
       onClick={() => setLang(isDe ? 'en' : 'de')}
-      className={`group relative grid h-8 w-[4.5rem] grid-cols-2 items-center rounded-full border border-galaxy/30 bg-galaxy/10 p-0.5 font-sans text-xs font-semibold tracking-wider uppercase transition-colors hover:border-violet/40 ${className}`}
+      className={`group relative grid h-8 w-[4.5rem] grid-cols-2 items-center rounded-full border-2 border-violet/40 bg-galaxy-deep/80 p-0.5 font-sans text-xs font-semibold tracking-wider uppercase transition-colors hover:border-violet/60 hover:bg-galaxy-deep ${className}`}
     >
       {/* Knob */}
       <span
         aria-hidden
-        className={`absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-galaxy-deep shadow-sm shadow-galaxy/30 transition-transform duration-300 ease-out ${
+        className={`absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-violet shadow-lg shadow-violet/40 transition-transform duration-300 ease-out ${
           isDe ? 'translate-x-full' : 'translate-x-0'
         }`}
       />
-      <span aria-hidden className={`relative z-10 text-center transition-colors duration-300 ${isDe ? 'text-muted' : 'text-ivory'}`}>
+      <span aria-hidden className={`relative z-10 text-center transition-colors duration-300 ${isDe ? 'text-muted/60' : 'text-galaxy-deep'}`}>
         en
       </span>
-      <span aria-hidden className={`relative z-10 text-center transition-colors duration-300 ${isDe ? 'text-ivory' : 'text-muted'}`}>
+      <span aria-hidden className={`relative z-10 text-center transition-colors duration-300 ${isDe ? 'text-galaxy-deep' : 'text-muted/60'}`}>
         de
       </span>
     </button>

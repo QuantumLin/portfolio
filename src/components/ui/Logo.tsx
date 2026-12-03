@@ -13,7 +13,7 @@ function Logo({ href, wordmarkClassName = 'hidden sm:inline', className = '' }: 
 
   return (
     <a href={href} className={`group flex items-center gap-3 ${className}`} aria-label={t.a11y.homeLink}>
-      <span className="grid size-10 -rotate-6 place-items-center rounded-lg bg-galaxy font-display text-base font-bold text-ivory transition-transform duration-300 group-hover:rotate-0">
+      <span className="grid size-10 -rotate-6 place-items-center rounded-lg bg-violet font-display text-base font-bold text-galaxy-deep transition-transform duration-300 group-hover:rotate-0">
         DD
       </span>
       <span className={`font-display text-lg font-semibold text-ivory ${wordmarkClassName}`}>Portfolio</span>

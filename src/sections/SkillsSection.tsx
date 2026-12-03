@@ -40,7 +40,7 @@ function SkillsSection() {
                         <span className="grid size-10 place-items-center text-ivory transition duration-300 group-hover:-translate-y-0.5 group-hover:text-violet md:size-11">
                           <SkillIcon skill={skill} className="size-9 md:size-10" />
                         </span>
-                        <span className="text-center text-xs leading-tight font-medium hyphens-auto text-muted/80 md:text-sm">
+                        <span className="text-center text-xs leading-tight font-medium hyphens-auto text-muted/95 md:text-sm">
                           <LangLabel text={name} />
                         </span>
                       </li>

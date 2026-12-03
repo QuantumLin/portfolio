@@ -32,8 +32,8 @@ function Navbar({ active }: NavbarProps) {
   }, [])
 
   let barStyle = 'border-transparent'
-  if (menuOpen) barStyle = 'border-line/70 bg-galaxy-deep/95'
-  else if (scrolled) barStyle = 'border-line/70 bg-galaxy-deep/95'
+  if (menuOpen) barStyle = 'border-violet/30 bg-galaxy-deep/98'
+  else if (scrolled) barStyle = 'border-violet/20 bg-galaxy-deep/98'
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${barStyle}`}>
@@ -52,7 +52,7 @@ function Navbar({ active }: NavbarProps) {
                     href={`#${id}`}
                     aria-current={isActive ? 'location' : undefined}
                     className={`relative block px-3 py-2 font-sans text-base font-medium transition-colors lg:px-4 ${
-                      isActive ? 'text-ivory' : 'text-muted hover:text-ivory'
+                      isActive ? 'text-ivory' : 'text-muted/80 hover:text-violet'
                     }`}
                   >
                     {t.nav[id]}
@@ -85,7 +85,7 @@ function Navbar({ active }: NavbarProps) {
         aria-label={t.a11y.mainNav}
         inert={!menuOpen}
         className={`grid border-t transition-[grid-template-rows,border-color] duration-300 ease-out md:hidden ${
-          menuOpen ? 'grid-rows-[1fr] border-line/70' : 'grid-rows-[0fr] border-transparent'
+          menuOpen ? 'grid-rows-[1fr] border-violet/30' : 'grid-rows-[0fr] border-transparent'
         }`}
       >
         <div className="overflow-hidden">
@@ -97,8 +97,8 @@ function Navbar({ active }: NavbarProps) {
                     href={`#${id}`}
                     onClick={() => setMenuOpen(false)}
                     aria-current={id === active ? 'location' : undefined}
-className={`flex items-baseline gap-4 py-3 font-display text-3xl font-medium ${
-                      id === active ? 'text-ivory' : 'text-muted'
+                    className={`flex items-baseline gap-4 py-3 font-display text-3xl font-medium ${
+                      id === active ? 'text-ivory' : 'text-muted/80'
                     }}`}
                   >
                     {/* "01", "02", … */}

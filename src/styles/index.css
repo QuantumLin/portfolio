@@ -26,6 +26,7 @@
   /* Ink & lines */
   --color-ink: #faf9f6;
   --color-muted: #a09ab8;
+  --color-bright: #ffffff; /* pure white for maximum contrast on dark */
   --color-line: #2d264a;
 
   /* Accent family (galaxy) */

@@ -20,13 +20,13 @@ const timeline: { fact: FactKey; current: boolean }[] = [
 const entryStyles = {
   current: {
     label: 'text-teal-soft',
-    title: 'mt-2 text-2xl leading-tight text-ivory md:text-3xl',
-    detail: 'mt-1.5 text-base text-muted/80',
+    title: 'mt-2 text-2xl leading-tight text-bright md:text-3xl',
+    detail: 'mt-1.5 text-base text-muted/90',
   },
   past: {
-    label: 'text-muted',
-    title: 'mt-1.5 text-lg leading-snug text-ivory/75',
-    detail: 'mt-0.5 text-sm text-muted',
+    label: 'text-muted/90',
+    title: 'mt-1.5 text-lg leading-snug text-bright/85',
+    detail: 'mt-0.5 text-sm text-muted/90',
   },
 }
 
@@ -55,8 +55,8 @@ function AboutSection() {
               <LangStack itemClassName="self-center">
                 {(tr) => (
                   <>
-                    <p className="font-display text-xl leading-snug font-medium text-ivory md:text-2xl">{tr.about.lead}</p>
-                    <div className="mt-5 space-y-4 text-base leading-relaxed text-muted/80">
+                    <p className="font-display text-xl leading-snug font-medium text-bright md:text-2xl">{tr.about.lead}</p>
+                    <div className="mt-5 space-y-4 text-base leading-relaxed text-muted/90">
                       {tr.about.paragraphs.map((paragraph) => (
                         <p key={paragraph}>
                           <RichText text={paragraph} />
