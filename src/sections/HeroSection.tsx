@@ -48,7 +48,7 @@ function HeroSection() {
               <h1 id="home-title" className="font-wonky text-display font-semibold text-bright md:text-center">
                 Daniel
                 <br />
-                <span className="text-gradient">Dang</span>
+                Dang
               </h1>
 
               <LangStack className="mt-8 max-w-xl" itemClassName="md:justify-self-center md:text-center">
