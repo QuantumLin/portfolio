@@ -1,6 +1,6 @@
 import type { ProjectContent } from '../../data/projects.ts'
 import { useLanguage } from '../../i18n/languageContext.ts'
-import { localized, type Localized } from '../../i18n/translations.ts'
+import type { Localized } from '../../i18n/translations.ts'
 import LangStack from './LangStack.tsx'
 import { PlaceholderMedia } from './Placeholder.tsx'
 
@@ -18,15 +18,11 @@ type ProjectCardProps = {
   onAction: () => void
 }
 
-const viewProjectLabel = localized((t) => t.projects.carousel.viewProject)
-
 /**
- * Showcase project card inspired by a split media/details spotlight:
- * large preview media on the left, title, meta, summary, tech tags and
- * action cue on the right.
- *
- * When centered (`isActive`), clicking opens the project modal; when adjacent,
- * clicking brings this card into center focus.
+  Showcase project card with heavy visual emphasis (picture-dominated):
+  - Large main visual image filling ~78% of the card area
+  - Compact side bar with title, category meta, and technology badges
+  - No description paragraph, no role blurb, and no "view project" button
  */
 function ProjectCard({
   title,
@@ -40,18 +36,18 @@ function ProjectCard({
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-3xl border-2 bg-galaxy-deep/90 transition-[border-color,box-shadow] duration-300 ease-out ${
+      className={`group relative overflow-hidden rounded-2xl border-2 bg-galaxy-deep/95 shadow-2xl transition-[border-color,box-shadow] duration-300 ease-out ${
         isActive
-          ? 'cursor-pointer border-violet/45 shadow-2xl shadow-violet/20 hover:border-violet/70 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-violet'
-          : 'cursor-pointer border-violet/15 shadow-lg shadow-galaxy/20 hover:border-violet/35'
+          ? 'cursor-pointer border-violet/50 shadow-violet/25 hover:border-violet/75'
+          : 'cursor-pointer border-violet/20 shadow-galaxy/20 hover:border-violet/40'
       }`}
     >
-      <div className="grid grid-cols-1 md:grid-cols-[1.35fr_1fr]">
-        {/* Left: hero media */}
-        <div className="relative overflow-hidden bg-galaxy/40">
+      <div className="grid grid-cols-1 md:grid-cols-[3.2fr_1fr]">
+        {/* Main visual image (takes ~76% - 80% of card width on desktop) */}
+        <div className="relative overflow-hidden bg-galaxy/40 min-h-[16rem] sm:min-h-[22rem] lg:min-h-[28rem]">
           <PlaceholderMedia
             label={thumbnailLabel}
-            className="aspect-16/10 size-full rounded-none bg-galaxy/40 md:min-h-[20rem]"
+            className="aspect-16/9 size-full rounded-none border-0 bg-galaxy/50"
           />
           <span
             aria-hidden
@@ -61,18 +57,18 @@ function ProjectCard({
           />
         </div>
 
-        {/* Right: details panel */}
-        <div className="flex flex-col justify-between gap-4 bg-galaxy-deep/95 p-5 sm:p-6">
+        {/* Compact side panel (Title, Category, Tech stack badges - NO description, NO role, NO view button) */}
+        <div className="flex flex-col justify-between gap-4 bg-galaxy-deep/95 p-5 md:p-6 border-t border-violet/15 md:border-t-0 md:border-l">
           <div className="space-y-3">
             <LangStack itemClassName="self-start">
               {(_, l) => (
-                <h3 className="font-display text-xl font-semibold text-bright sm:text-2xl">
+                <h3 className="font-display text-xl font-bold text-bright sm:text-2xl leading-snug">
                   <button
                     type="button"
                     aria-haspopup={isActive ? 'dialog' : undefined}
                     aria-label={isActive ? undefined : focusLabel}
                     onClick={onAction}
-                    className="text-left outline-none after:absolute after:inset-0 after:rounded-3xl after:content-['']"
+                    className="text-left outline-none hover:text-teal-soft transition-colors after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                   >
                     {title[l]}
                   </button>
@@ -80,56 +76,28 @@ function ProjectCard({
               )}
             </LangStack>
 
-            {content ? (
-              <>
-                <p className="text-xs font-medium text-teal-deep">{content.meta[lang]}</p>
-                <p className="line-clamp-3 text-sm leading-relaxed text-muted">
-                  {content.description[lang]}
-                </p>
-              </>
-            ) : (
-              <p className="text-sm leading-relaxed text-muted/70">—</p>
+            {content?.meta && (
+              <p className="text-xs font-semibold tracking-wide text-teal-deep uppercase">
+                {content.meta[lang]}
+              </p>
             )}
           </div>
 
-          <div className="space-y-3 pt-1">
-            {content && content.tech.length > 0 && (
+          {/* Tech stack badges at bottom of panel */}
+          {content && content.tech.length > 0 && (
+            <div className="space-y-2 pt-2">
               <ul className="flex flex-wrap gap-1.5" aria-label={content.tech.join(', ')}>
-                {content.tech.slice(0, 4).map((tech) => (
+                {content.tech.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-md border border-violet/25 bg-galaxy/70 px-2.5 py-1 text-xs font-medium text-muted"
+                    className="rounded-md border border-violet/30 bg-galaxy/80 px-2.5 py-1 text-xs font-medium text-bright/90"
                   >
                     {tech}
                   </li>
                 ))}
               </ul>
-            )}
-
-            <div className="flex justify-end">
-              <span
-                aria-hidden
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                  isActive
-                    ? 'border-violet/45 bg-violet/20 text-bright group-hover:border-violet group-hover:bg-violet/35'
-                    : 'border-violet/20 bg-galaxy/60 text-muted'
-                }`}
-              >
-                {viewProjectLabel[lang]}
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="size-3.5"
-                >
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </span>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </article>
