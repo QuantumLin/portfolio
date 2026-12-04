@@ -1,6 +1,5 @@
 import Footer from '../components/layout/Footer.tsx'
 import Navbar from '../components/navigation/Navbar.tsx'
-import SideNav from '../components/navigation/SideNav.tsx'
 import { sectionIds } from '../data/sections.ts'
 import { useActiveSection } from '../hooks/useActiveSection.ts'
 import { useAnchorNavigation } from '../hooks/useAnchorNavigation.ts'
@@ -27,7 +26,6 @@ function HomePage() {
         {t.a11y.skipToContent}
       </a>
       <Navbar active={active} />
-      <SideNav active={active} visible={active !== 'home'} />
       <main>
         <HeroSection />
         <AboutSection />
