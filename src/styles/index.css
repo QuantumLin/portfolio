@@ -76,106 +76,113 @@
    Custom utilities (used like normal Tailwind classes)
    ========================================================================== */
 
-/* Small uppercase label above a value or block ("STUDYING", "MY ROLE", "EMAIL" …).
-   Colour is set separately (usually text-teal-deep). */
-@utility text-label {
-  @apply font-sans text-xs font-medium tracking-[0.2em] uppercase;
-}
+@layer utilities {
+  /* Small uppercase label above a value or block ("STUDYING", "MY ROLE", "EMAIL" …).
+     Colour is set separately (usually text-teal-deep). */
+  .text-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
 
-/* Fraunces "wonky" alternates (leaning n, h, m …) – reserved for the hero name */
-@utility font-wonky {
-  font-variation-settings: 'SOFT' 100, 'WONK' 1;
-}
+  /* Fraunces "wonky" alternates (leaning n, h, m …) – reserved for the hero name */
+  .font-wonky {
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  }
 
-/* Reusable text gradient for headline accents */
-@utility text-gradient {
-  background-image: var(--gradient-galaxy);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  /* Glyphs like the Fraunces "g" overhang their advance width; extend the
-     painted box so the gradient covers them, without shifting the layout. */
-  padding-inline-end: 0.12em;
-  margin-inline-end: -0.12em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
+  /* Reusable text gradient for headline accents */
+  .text-gradient {
+    background-image: var(--gradient-galaxy);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    /* Glyphs like the Fraunces "g" overhang their advance width; extend the
+       painted box so the gradient covers them, without shifting the layout. */
+    padding-inline-end: 0.12em;
+    margin-inline-end: -0.12em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
 
-/* Hero background: layered galaxy glows over dark space base */
-@utility bg-hero-mesh {
-  background-color: var(--color-galaxy-deep);
-  background-image:
-    radial-gradient(55% 60% at 90% 8%, color-mix(in oklab, var(--color-violet) 40%, transparent), transparent 70%),
-    radial-gradient(45% 50% at 68% 72%, color-mix(in oklab, var(--color-galaxy) 50%, transparent), transparent 70%),
-    radial-gradient(42% 52% at 62% 100%, color-mix(in oklab, var(--color-teal) 35%, transparent), transparent 70%),
-    linear-gradient(165deg, #0f0d1a 35%, #1a162e 100%);
-}
+  /* Hero background: layered galaxy glows over dark space base */
+  .bg-hero-mesh {
+    background-color: var(--color-galaxy-deep);
+    background-image:
+      radial-gradient(55% 60% at 90% 8%, color-mix(in oklab, var(--color-violet) 40%, transparent), transparent 70%),
+      radial-gradient(45% 50% at 68% 72%, color-mix(in oklab, var(--color-galaxy) 50%, transparent), transparent 70%),
+      radial-gradient(42% 52% at 62% 100%, color-mix(in oklab, var(--color-teal) 35%, transparent), transparent 70%),
+      linear-gradient(165deg, #0f0d1a 35%, #1a162e 100%);
+  }
 
-/* Dark section surface: galaxy with subtle violet/teal wash */
-@utility bg-ivory-wash {
-  background-color: var(--color-galaxy);
-  background-image: linear-gradient(
-    to bottom left,
-    color-mix(in oklab, var(--color-violet) 12%, transparent),
-    color-mix(in oklab, var(--color-teal) 10%, transparent)
-  );
-}
+  /* Dark section surface: galaxy with subtle violet/teal wash */
+  .bg-ivory-wash {
+    background-color: var(--color-galaxy);
+    background-image: linear-gradient(
+      to bottom left,
+      color-mix(in oklab, var(--color-violet) 12%, transparent),
+      color-mix(in oklab, var(--color-teal) 10%, transparent)
+    );
+  }
 
-/* Mirrored variant for dark section directly below another one */
-@utility bg-ivory-wash-flip {
-  background-color: var(--color-galaxy-deep);
-  background-image: linear-gradient(
-    to bottom right,
-    color-mix(in oklab, var(--color-teal) 10%, transparent),
-    color-mix(in oklab, var(--color-violet) 12%, transparent)
-  );
-}
+  /* Mirrored variant for dark section directly below another one */
+  .bg-ivory-wash-flip {
+    background-color: var(--color-galaxy-deep);
+    background-image: linear-gradient(
+      to bottom right,
+      color-mix(in oklab, var(--color-teal) 10%, transparent),
+      color-mix(in oklab, var(--color-violet) 12%, transparent)
+    );
+  }
 
-/* Vibrant Purple/Pink section background washes */
-@utility bg-purple-pink-wash {
-  background-color: #190926;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in oklab, #d946ef 28%, transparent), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 80% 100%, color-mix(in oklab, #ec4899 24%, transparent), transparent 70%),
-    linear-gradient(to bottom, #1f0b2f, #140720);
-}
+  /* Vibrant Purple/Pink section background washes */
+  .bg-purple-pink-wash {
+    background-color: #190926;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in oklab, #d946ef 28%, transparent), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, color-mix(in oklab, #ec4899 24%, transparent), transparent 70%),
+      linear-gradient(to bottom, #1f0b2f, #140720);
+  }
 
-@utility bg-purple-pink-wash-flip {
-  background-color: #160722;
-  background-image:
-    radial-gradient(ellipse 70% 50% at 20% 0%, color-mix(in oklab, #ec4899 26%, transparent), transparent 70%),
-    radial-gradient(ellipse 70% 50% at 80% 80%, color-mix(in oklab, #a855f7 28%, transparent), transparent 70%),
-    linear-gradient(to bottom, #160722, #210a33);
-}
+  .bg-purple-pink-wash-flip {
+    background-color: #160722;
+    background-image:
+      radial-gradient(ellipse 70% 50% at 20% 0%, color-mix(in oklab, #ec4899 26%, transparent), transparent 70%),
+      radial-gradient(ellipse 70% 50% at 80% 80%, color-mix(in oklab, #a855f7 28%, transparent), transparent 70%),
+      linear-gradient(to bottom, #160722, #210a33);
+  }
 
-/* Divider line that fades out to the left (mirror it with -scale-x-100 for the right half).
-   Stays at about half strength for a while, so the line remains visible towards the edge. */
-@utility bg-divider-fade {
-  background-image: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in oklab, var(--color-divider) 45%, transparent) 12%,
-    var(--color-divider) 45%
-  );
-}
+  /* Divider line that fades out to the left (mirror it with -scale-x-100 for the right half).
+     Stays at about half strength for a while, so the line remains visible towards the edge. */
+  .bg-divider-fade {
+    background-image: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in oklab, var(--color-divider) 45%, transparent) 12%,
+      var(--color-divider) 45%
+    );
+  }
 
-@utility bg-gradient-galaxy {
-  background-image: var(--gradient-galaxy);
-}
+  .bg-gradient-galaxy {
+    background-image: var(--gradient-galaxy);
+  }
 
-/* Subtle dot grid used as background texture */
-@utility bg-dot-grid {
-  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-violet) 15%, transparent) 1px, transparent 1.5px);
-  background-size: 24px 24px;
-}
+  /* Subtle dot grid used as background texture */
+  .bg-dot-grid {
+    background-image: radial-gradient(circle, color-mix(in oklab, var(--color-violet) 15%, transparent) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
 
-/* Diagonal hatch used for placeholder media */
-@utility bg-hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    color-mix(in oklab, var(--color-violet) 10%, transparent) 0 1px,
-    transparent 1px 10px
-  );
+  /* Diagonal hatch used for placeholder media */
+  .bg-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--color-violet) 10%, transparent) 0 1px,
+      transparent 1px 10px
+    );
+  }
 }
 
 @layer base {
@@ -207,7 +214,11 @@
   }
 
   body {
-    @apply bg-galaxy-deep font-sans text-ivory antialiased;
+    background-color: var(--color-galaxy-deep);
+    font-family: var(--font-sans);
+    color: var(--color-ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
@@ -215,18 +226,25 @@
   h2,
   h3,
   h4 {
-    @apply font-display text-balance;
+    font-family: var(--font-display);
+    font-variation-settings: var(--font-display--font-variation-settings);
+    text-wrap: balance;
   }
 
   p {
-    @apply text-pretty;
+    text-wrap: pretty;
   }
 
   ::selection {
-    @apply bg-violet/30 text-ivory;
+    background-color: color-mix(in oklab, var(--color-violet) 30%, transparent);
+    color: var(--color-ivory);
   }
 
   :focus-visible {
-    @apply rounded-sm outline-2 outline-offset-4 outline-violet;
+    border-radius: var(--radius-sm);
+    outline-style: solid;
+    outline-width: 2px;
+    outline-offset: 4px;
+    outline-color: var(--color-violet);
   }
 }
