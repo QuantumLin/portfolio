@@ -65,6 +65,13 @@ const en = {
     title: 'Projects',
     thumbnail: 'Thumbnail',
     placeholderTitle: 'Project title',
+    carousel: {
+      label: 'Projects showcase',
+      previous: 'Previous project',
+      next: 'Next project',
+      goTo: 'Go to project',
+      viewProject: 'View project',
+    },
     details: {
       description: 'About the project',
       role: 'My role',
@@ -154,6 +161,13 @@ const de: Translation = {
     title: 'Projekte',
     thumbnail: 'Vorschaubild',
     placeholderTitle: 'Projekttitel',
+    carousel: {
+      label: 'Projekt-Übersicht',
+      previous: 'Vorheriges Projekt',
+      next: 'Nächstes Projekt',
+      goTo: 'Gehe zu Projekt',
+      viewProject: 'Projekt ansehen',
+    },
     details: {
       description: 'Über das Projekt',
       role: 'Meine Rolle',
