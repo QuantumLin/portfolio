@@ -12,7 +12,7 @@ type SectionHeadingProps = {
  */
 function SectionHeading({ id, title, className = '' }: SectionHeadingProps) {
   return (
-    <h2 id={`${id}-title`} className={`text-heading font-semibold text-galaxy md:text-center ${className}`}>
+    <h2 id={`${id}-title`} className={`text-heading font-semibold text-ivory md:text-center ${className}`}>
       {title}
     </h2>
   )

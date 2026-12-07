@@ -19,7 +19,6 @@ const en = {
   nav: {
     home: 'Home',
     about: 'About',
-    skills: 'Skills',
     projects: 'Projects',
     contact: 'Contact',
   } satisfies Record<SectionId, string>,
@@ -41,37 +40,45 @@ const en = {
   },
   about: {
     title: 'About me',
-    lead: 'I’m Daniel Dang – part developer, part designer, part media maker.',
+    lead: "I'm Daniel Dang – part developer, part designer, part media maker.",
     paragraphs: [
-      'I trained as an **IT specialist in application development** and am now studying **Audiovisual Media (B.Eng.)** in Stuttgart – adding design, image, sound and storytelling to the mix.',
+      'I trained in **[Your Field / Background]** and am now studying **[Your Degree / Field]** in [Your City] – adding design, image, sound and storytelling to the mix.',
       'Every step of a project shapes the final result, so I care about how things look and feel as much as how they work. Take a look at my [projects](#projects) or [find me](#contact).',
     ],
+    skillsTitle: 'Technical Skills',
     facts: {
       studying: {
         label: 'Studying',
-        value: 'Audiovisual Media, B.Eng.',
-        detail: 'Hochschule der Medien, Stuttgart',
-        period: 'Since summer semester 2026',
+        value: '[Your Degree / Field]',
+        detail: '[Your University / Institution]',
+        period: '[20XX – 20XX]',
       },
       background: {
         label: 'Background',
-        value: 'Application Development',
-        detail: 'Trained IT specialist',
-        period: '2022 – 2025',
+        value: '[Your Background / Field]',
+        detail: '[Your Qualification]',
+        period: '[20XX – 20XX]',
       },
     },
-  },
-  skills: {
-    title: 'Technical Skills',
   },
   projects: {
     title: 'Projects',
     thumbnail: 'Thumbnail',
     placeholderTitle: 'Project title',
+    carousel: {
+      label: 'Projects showcase',
+      previous: 'Previous project',
+      next: 'Next project',
+      goTo: 'Go to project',
+      viewProject: 'View project',
+    },
     details: {
       description: 'About the project',
       role: 'My role',
       tech: 'Technologies',
+      popularTags: 'Popular user-defined tags for this product:',
+      overview: 'Overview',
+      period: 'Period',
     },
     modal: {
       close: 'Close',
@@ -110,7 +117,6 @@ const de: Translation = {
   nav: {
     home: 'Start',
     about: 'Über mich',
-    skills: 'Skills',
     projects: 'Projekte',
     contact: 'Kontakt',
   },
@@ -134,36 +140,44 @@ const de: Translation = {
     title: 'Über mich',
     lead: 'Ich bin Daniel Dang – Entwickler, Designer und Medienmacher in einem.',
     paragraphs: [
-      'Nach meiner Ausbildung zum **Fachinformatiker für Anwendungsentwicklung** studiere ich jetzt **Audiovisuelle Medien (B.Eng.)** in Stuttgart – dazu kommen Gestaltung, Bild, Ton und Storytelling.',
+      'Nach meiner Ausbildung im Bereich **[Dein Fachbereich]** studiere ich jetzt **[Dein Studiengang]** in [Deine Stadt] – dazu kommen Gestaltung, Bild, Ton und Storytelling.',
       'Jeder Schritt eines Projekts prägt das Endergebnis. Deshalb achte ich genauso darauf, wie etwas aussieht und sich anfühlt, wie darauf, dass es funktioniert. Schau dir meine [Projekte](#projects) an oder [nimm Kontakt auf](#contact).',
     ],
+    skillsTitle: 'Technische Skills',
     facts: {
       studying: {
         label: 'Studium',
-        value: 'Audiovisuelle Medien, B.Eng.',
-        detail: 'Hochschule der Medien, Stuttgart',
-        period: 'Seit Sommersemester 2026',
+        value: '[Dein Studiengang / Fachbereich]',
+        detail: '[Deine Hochschule / Institution]',
+        period: '[20XX – 20XX]',
       },
       // \u00ad = soft hyphen: lets the long word break cleanly in narrow cards
       background: {
         label: 'Hintergrund',
-        value: 'Anwendungs\u00adentwicklung',
-        detail: 'Ausgebildeter Fachinformatiker',
-        period: '2022 – 2025',
+        value: '[Dein Fachbereich]',
+        detail: '[Deine Qualifikation]',
+        period: '[20XX – 20XX]',
       },
     },
-  },
-  skills: {
-    title: 'Technische Skills',
   },
   projects: {
     title: 'Projekte',
     thumbnail: 'Vorschaubild',
     placeholderTitle: 'Projekttitel',
+    carousel: {
+      label: 'Projekt-Übersicht',
+      previous: 'Vorheriges Projekt',
+      next: 'Nächstes Projekt',
+      goTo: 'Gehe zu Projekt',
+      viewProject: 'Projekt ansehen',
+    },
     details: {
       description: 'Über das Projekt',
       role: 'Meine Rolle',
       tech: 'Technologien',
+      popularTags: 'Beliebte Tags für dieses Projekt:',
+      overview: 'Übersicht',
+      period: 'Zeitraum',
     },
     modal: {
       close: 'Schließen',

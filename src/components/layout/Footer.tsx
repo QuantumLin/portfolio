@@ -35,9 +35,9 @@ function Footer({ backHref = '#home', current }: FooterProps) {
   ]
 
   return (
-    <footer ref={ref} className="bg-galaxy-deep text-ivory/70">
+    <footer ref={ref} className="bg-galaxy-deep text-bright/90">
       <Container className="flex flex-col items-start justify-between gap-6 py-10 font-sans text-xs tracking-[0.15em] uppercase md:flex-row md:items-center">
-        <p>© {new Date().getFullYear()} Daniel Dang</p>
+        <p className="text-bright/90">© {new Date().getFullYear()} Daniel Dang</p>
 
         <nav aria-label={`${t.footer.imprint} / ${t.footer.privacy}`}>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
@@ -46,7 +46,7 @@ function Footer({ backHref = '#home', current }: FooterProps) {
                 <a
                   href={legalHrefs[id]}
                   aria-current={current === id ? 'page' : undefined}
-                  className={`transition-colors hover:text-teal-soft ${current === id ? 'text-ivory' : ''}`}
+                  className={`transition-colors hover:text-teal-soft ${current === id ? 'text-bright' : ''}`}
                 >
                   {label}
                 </a>

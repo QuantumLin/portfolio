@@ -32,8 +32,8 @@ function Navbar({ active }: NavbarProps) {
   }, [])
 
   let barStyle = 'border-transparent'
-  if (menuOpen) barStyle = 'border-line/70 bg-ivory'
-  else if (scrolled) barStyle = 'border-line/70 bg-ivory/95'
+  if (menuOpen) barStyle = 'border-violet/30 bg-galaxy-deep/98'
+  else if (scrolled) barStyle = 'border-violet/20 bg-galaxy-deep/98'
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${barStyle}`}>
@@ -52,7 +52,7 @@ function Navbar({ active }: NavbarProps) {
                     href={`#${id}`}
                     aria-current={isActive ? 'location' : undefined}
                     className={`relative block px-3 py-2 font-sans text-base font-medium transition-colors lg:px-4 ${
-                      isActive ? 'text-galaxy' : 'text-muted hover:text-galaxy'
+                      isActive ? 'text-bright' : 'text-muted/90 hover:text-violet'
                     }`}
                   >
                     {t.nav[id]}
@@ -72,7 +72,7 @@ function Navbar({ active }: NavbarProps) {
 
         <div className="flex items-center justify-self-end">
           <LanguageSwitch />
-          <span aria-hidden className="mx-3 h-5 w-px bg-galaxy/20 md:hidden" />
+          <span aria-hidden className="mx-3 h-5 w-px bg-galaxy/30 md:hidden" />
           <MenuButton open={menuOpen} onToggle={() => setMenuOpen((open) => !open)} />
         </div>
       </Container>
@@ -85,7 +85,7 @@ function Navbar({ active }: NavbarProps) {
         aria-label={t.a11y.mainNav}
         inert={!menuOpen}
         className={`grid border-t transition-[grid-template-rows,border-color] duration-300 ease-out md:hidden ${
-          menuOpen ? 'grid-rows-[1fr] border-line/70' : 'grid-rows-[0fr] border-transparent'
+          menuOpen ? 'grid-rows-[1fr] border-violet/30' : 'grid-rows-[0fr] border-transparent'
         }`}
       >
         <div className="overflow-hidden">
@@ -98,11 +98,11 @@ function Navbar({ active }: NavbarProps) {
                     onClick={() => setMenuOpen(false)}
                     aria-current={id === active ? 'location' : undefined}
                     className={`flex items-baseline gap-4 py-3 font-display text-3xl font-medium ${
-                      id === active ? 'text-galaxy' : 'text-muted'
-                    }`}
+                      id === active ? 'text-bright' : 'text-muted/90'
+                    }}`}
                   >
                     {/* "01", "02", … */}
-                    <span className="font-sans text-xs text-teal-deep">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="font-sans text-xs text-teal-soft">{String(index + 1).padStart(2, '0')}</span>
                     {t.nav[id]}
                   </a>
                 </li>
@@ -127,7 +127,7 @@ function MenuButton({ open, onToggle }: MenuButtonProps) {
   return (
     <button
       type="button"
-      className="grid size-10 place-items-center rounded-full text-galaxy md:hidden"
+      className="grid size-10 place-items-center rounded-full text-bright md:hidden"
       aria-expanded={open}
       aria-controls="mobile-menu"
       aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}

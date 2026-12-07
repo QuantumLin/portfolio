@@ -20,7 +20,7 @@ function LegalPage({ page }: LegalPageProps) {
   const doc = getLegalDocument(page, lang, contact)
 
   return (
-    <div className="flex min-h-dvh flex-col bg-ivory">
+    <div className="flex min-h-dvh flex-col bg-galaxy-deep">
       <header className="border-b border-line/70">
         <Container className="flex h-(--spacing-nav) items-center justify-between">
           <Logo href="./" />
@@ -33,20 +33,20 @@ function LegalPage({ page }: LegalPageProps) {
           <article className="mx-auto max-w-3xl">
             <a
               href="./"
-              className="inline-flex items-center gap-2 font-sans text-sm font-medium text-muted transition-colors hover:text-violet"
+              className="inline-flex items-center gap-2 font-sans text-sm font-medium text-muted/90 transition-colors hover:text-violet"
             >
               <span aria-hidden>←</span>
               {t.legal.backToPortfolio}
             </a>
 
-            <h1 className="mt-8 text-heading font-semibold text-galaxy">{doc.title}</h1>
-            {doc.intro && <p className="mt-4 text-sm text-muted italic">{doc.intro}</p>}
+            <h1 className="mt-8 text-heading font-semibold text-bright">{doc.title}</h1>
+            {doc.intro && <p className="mt-4 text-sm text-muted/90 italic">{doc.intro}</p>}
 
             <div className="mt-12 space-y-10">
               {doc.sections.map((section) => (
                 <section key={section.heading}>
-                  <h2 className="font-display text-xl font-semibold text-galaxy md:text-2xl">{section.heading}</h2>
-                  <div className="mt-3 space-y-3 text-base leading-relaxed text-ink/80">
+                  <h2 className="font-display text-xl font-semibold text-bright md:text-2xl">{section.heading}</h2>
+                  <div className="mt-3 space-y-3 text-base leading-relaxed text-muted/90">
                     {section.paragraphs?.map((paragraph) => (
                       <p key={paragraph}>
                         <RichText text={paragraph} />
@@ -66,7 +66,7 @@ function LegalPage({ page }: LegalPageProps) {
               ))}
             </div>
 
-            <p className="mt-14 border-t border-line pt-6 text-sm text-muted">
+            <p className="mt-14 border-t border-line pt-6 text-sm text-muted/90">
               {t.legal.lastUpdated}: {doc.updated}
             </p>
           </article>
