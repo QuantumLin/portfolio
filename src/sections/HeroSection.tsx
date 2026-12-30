@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import avatarImg from '../assets/avatar.png'
+import avatarSplash from '../assets/avatar-splash.svg'
 import Container from '../components/layout/Container.tsx'
 import Grid from '../components/layout/Grid.tsx'
 import Button from '../components/ui/Button.tsx'
@@ -97,11 +98,19 @@ function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.15, ease: EASE_OUT }}
           >
-            <img
-              src={avatarImg}
-              alt={t.hero.portrait}
-              className="mx-auto w-full max-w-60 sm:max-w-72 lg:max-w-sm object-contain drop-shadow-[0_16px_32px_rgba(15,13,26,0.45)]"
-            />
+            <div className="relative mx-auto w-full max-w-60 sm:max-w-72 lg:max-w-sm">
+              <img
+                src={avatarSplash}
+                alt=""
+                aria-hidden
+                className="pointer-events-none absolute top-1/2 left-1/2 -z-10 w-[138%] max-w-none -translate-x-[46%] -translate-y-[46%] select-none"
+              />
+              <img
+                src={avatarImg}
+                alt={t.hero.portrait}
+                className="relative z-10 w-full object-contain drop-shadow-[0_16px_32px_rgba(15,13,26,0.45)]"
+              />
+            </div>
           </motion.div>
         </Grid>
       </Container>
