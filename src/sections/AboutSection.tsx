@@ -18,7 +18,7 @@ function AboutSection() {
   const { t } = useLanguage()
 
   return (
-    <Section id="about" compact className="min-h-[90vh] lg:min-h-[100vh] flex flex-col justify-center">
+    <Section id="about" compact>
       <Container>
         <Grid>
           <div className="col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-2">
@@ -87,22 +87,17 @@ function AboutSection() {
             </div>
 
             {/* About me text (below the timeline) */}
-            <div className="mx-auto mt-12 max-w-3xl md:mt-14">
+            <div className="mx-auto mt-10 max-w-3xl md:mt-12">
               <Reveal delay={0.18}>
                 <LangStack>
                   {(tr) => (
-                    <>
-                      <p className="font-display text-xl leading-snug font-medium text-ivory md:text-2xl">
-                        {tr.about.lead}
-                      </p>
-                      <div className="mt-5 space-y-4 text-base leading-relaxed text-muted md:text-[1.0625rem]">
-                        {tr.about.paragraphs.map((paragraph) => (
-                          <p key={paragraph}>
-                            <RichText text={paragraph} />
-                          </p>
-                        ))}
-                      </div>
-                    </>
+                    <div className="space-y-4 text-base leading-relaxed text-muted md:text-[1.0625rem]">
+                      {tr.about.paragraphs.map((paragraph) => (
+                        <p key={paragraph}>
+                          <RichText text={paragraph} />
+                        </p>
+                      ))}
+                    </div>
                   )}
                 </LangStack>
               </Reveal>

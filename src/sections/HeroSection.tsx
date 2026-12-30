@@ -30,10 +30,10 @@ function HeroSection() {
       className="relative isolate flex min-h-dvh items-center overflow-hidden pt-[calc(var(--spacing-nav)+3rem)] pb-20 lg:pt-[calc(var(--spacing-nav)+4rem)]"
     >
       <Container>
-        {/* Columns 2–7 (text) and 8–11 (avatar): one empty column on each side keeps the pair centered */}
+        {/* Columns 2–6 (text) and 7–11 (avatar): two symmetrical 5-column halves with 1 empty column on each outer edge */}
         <Grid className="items-center gap-y-16">
           <motion.div
-            className="relative col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-2"
+            className="relative col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-2"
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT }}
@@ -41,7 +41,7 @@ function HeroSection() {
             {/* Block as wide as the widest tagline of ALL languages, so the name sits at the
                 same position in every language; the active tagline is centered below it
                 (from md – phones stay left-aligned because the tagline wraps there). */}
-            <div className="w-fit max-w-full">
+            <div className="mx-auto w-fit max-w-full">
               <h1 id="home-title" className="text-display font-semibold text-bright md:text-center">
                 Daniel
                 <br />
@@ -61,7 +61,7 @@ function HeroSection() {
                 <Button href="#projects">
                   <LangLabel text={primaryCta} />
                 </Button>
-                <ul aria-label={t.nav.contact} className="flex items-center gap-3">
+                <ul aria-label={t.contact.title} className="flex items-center gap-3">
                   {contact.email && (
                     <li>
                       <a
@@ -93,12 +93,12 @@ function HeroSection() {
           </motion.div>
 
           <motion.div
-            className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-4 lg:col-start-8"
+            className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-5 lg:col-start-7"
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.15, ease: EASE_OUT }}
           >
-            <div className="relative mx-auto w-full max-w-60 sm:max-w-72 lg:max-w-sm">
+            <div className="relative mx-auto w-full max-w-60 sm:max-w-72 lg:max-w-xs">
               <img
                 src={avatarSplash}
                 alt=""

@@ -25,7 +25,6 @@ const en = {
     home: 'Home',
     about: 'About',
     projects: 'Projects',
-    contact: 'Contact',
   } satisfies Record<SectionId, string>,
   a11y: {
     mainNav: 'Main',
@@ -45,7 +44,6 @@ const en = {
   },
   about: {
     title: 'About me',
-    lead: "I'm Daniel Dang – part developer, part designer, part media maker.",
     paragraphs: [
       "I'm currently in my second semester of **Audiovisual Media (B.Eng.)** at HdM Stuttgart. Before that, I started my IT internship in 2022 right as the AI boom took off, and quickly got into **AI-assisted and agentic coding**, combining my thoughts and ideas with AI speed.",
       'As great as AI is, I still encourage learning **software engineering fundamentals**. They help you code with a clear goal, verify what AI generates, and get more out of it.',
@@ -127,7 +125,6 @@ const de: Translation = {
     home: 'Start',
     about: 'Über mich',
     projects: 'Projekte',
-    contact: 'Kontakt',
   },
   a11y: {
     mainNav: 'Hauptnavigation',
@@ -147,7 +144,6 @@ const de: Translation = {
   },
   about: {
     title: 'Über mich',
-    lead: 'Ich bin Daniel Dang – Entwickler, Designer und Medienmacher in einem.',
     paragraphs: [
       'Aktuell bin ich im zweiten Semester **Audiovisuelle Medien (B.Eng.)** an der HdM Stuttgart. Davor habe ich 2022 meine IT-Ausbildung gestartet – genau als der KI-Boom losging – und bin schnell ins **KI-gestützte und agentische Coding** eingestiegen, um meine Gedanken und Ideen mit dem Tempo von KI zu verbinden.',
       'So stark KI auch ist, lege ich trotzdem jedem ans Herz, die **Grundlagen der Softwareentwicklung** zu lernen. Sie helfen dir, mit einem klaren Ziel zu programmieren, KI-Ergebnisse richtig zu prüfen und am Ende einfach mehr daraus herauszuholen.',

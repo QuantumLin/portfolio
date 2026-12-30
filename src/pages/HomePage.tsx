@@ -6,7 +6,6 @@ import { useAnchorNavigation } from '../hooks/useAnchorNavigation.ts'
 import { useInitialScroll } from '../hooks/useInitialScroll.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import AboutSection from '../sections/AboutSection.tsx'
-import ContactSection from '../sections/ContactSection.tsx'
 import HeroSection from '../sections/HeroSection.tsx'
 import ProjectsSection from '../sections/ProjectsSection.tsx'
 
@@ -30,7 +29,6 @@ function HomePage() {
         <HeroSection />
         <AboutSection />
         <ProjectsSection />
-        <ContactSection />
       </main>
       <Footer />
     </>
