@@ -89,17 +89,13 @@ function AboutSection() {
             {/* About me text (below the timeline) */}
             <div className="mx-auto mt-10 max-w-3xl md:mt-12">
               <Reveal delay={0.18}>
-                <LangStack>
-                  {(tr) => (
-                    <div className="space-y-4 text-base leading-relaxed text-muted md:text-[1.0625rem]">
-                      {tr.about.paragraphs.map((paragraph) => (
-                        <p key={paragraph}>
-                          <RichText text={paragraph} />
-                        </p>
-                      ))}
-                    </div>
-                  )}
-                </LangStack>
+                <div className="space-y-4 text-base leading-relaxed text-muted md:text-[1.0625rem]">
+                  {t.about.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>
+                      <RichText text={paragraph} />
+                    </p>
+                  ))}
+                </div>
               </Reveal>
             </div>
 
