@@ -68,7 +68,7 @@ function HeroSection() {
                         href={`mailto:${contact.email}`}
                         aria-label={`${t.contact.channels.email}: ${contact.email}`}
                         title={contact.email}
-                        className="grid size-12 place-items-center rounded-full border border-violet/40 bg-galaxy/80 text-ivory transition duration-300 motion-reduce:transition-none hover:-translate-y-0.5 hover:border-teal hover:bg-violet/25 hover:text-teal-deep"
+                        className="grid size-12 place-items-center rounded-full border border-teal/50 bg-teal/15 text-teal-deep shadow-md shadow-teal/15 transition duration-300 motion-reduce:transition-none hover:-translate-y-0.5 hover:border-teal-deep hover:bg-teal hover:text-galaxy-deep hover:shadow-lg hover:shadow-teal/30"
                       >
                         <ContactIcon channel="email" className="size-5" />
                       </a>
@@ -81,7 +81,7 @@ function HeroSection() {
                         {...externalLinkProps}
                         aria-label={`${t.contact.channels.github}: ${contact.github}`}
                         title={contact.github}
-                        className="grid size-12 place-items-center rounded-full border border-violet/40 bg-galaxy/80 text-ivory transition duration-300 motion-reduce:transition-none hover:-translate-y-0.5 hover:border-teal hover:bg-violet/25 hover:text-teal-deep"
+                        className="grid size-12 place-items-center rounded-full border border-teal/50 bg-teal/15 text-teal-deep shadow-md shadow-teal/15 transition duration-300 motion-reduce:transition-none hover:-translate-y-0.5 hover:border-teal-deep hover:bg-teal hover:text-galaxy-deep hover:shadow-lg hover:shadow-teal/30"
                       >
                         <ContactIcon channel="github" className="size-5" />
                       </a>
