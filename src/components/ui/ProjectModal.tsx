@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { Project } from '../../data/projects.ts'
 import { useLanguage } from '../../i18n/languageContext.ts'
 import LangStack from './LangStack.tsx'
@@ -32,6 +33,28 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
     setIsPlaying(false)
   }
 
+  // Lock body scroll while modal is open
+  useEffect(() => {
+    if (!project) return
+    const originalBodyOverflow = document.body.style.overflow
+    const originalHtmlOverflow = document.documentElement.style.overflow
+    const originalBodyPaddingRight = document.body.style.paddingRight
+
+    // Prevent scrollbar shift by preserving space
+    const scrollBarWidth = window.innerWidth - document.documentElement.clientWidth
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    if (scrollBarWidth > 0) {
+      document.body.style.paddingRight = `${scrollBarWidth}px`
+    }
+
+    return () => {
+      document.body.style.overflow = originalBodyOverflow
+      document.documentElement.style.overflow = originalHtmlOverflow
+      document.body.style.paddingRight = originalBodyPaddingRight
+    }
+  }, [project])
+
   // Close modal on Escape key press
   useEffect(() => {
     if (!project) return
@@ -56,12 +79,12 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
     setActiveSlide((prev) => (prev + 1) % totalSlides)
   }
 
-  return (
+  const modalContent = (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="steam-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-galaxy-deep/85 backdrop-blur-md overflow-y-auto"
+      className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-galaxy-deep/85 backdrop-blur-md overflow-y-auto"
     >
       {/* Backdrop overlay button */}
       <button
@@ -320,6 +343,8 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
       </div>
     </div>
   )
+
+  return createPortal(modalContent, document.body)
 }
 
 export default ProjectModal
