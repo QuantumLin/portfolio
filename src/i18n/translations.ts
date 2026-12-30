@@ -11,6 +11,11 @@ export type TimelineEntry = {
   text: string
 }
 
+export type TechStackRow = {
+  category: string
+  items: string
+}
+
 /**
  * All user-facing copy. `en` defines the shape; `de` must match it exactly
  * (enforced by the `Translation` type).
@@ -37,7 +42,7 @@ const en = {
     scrollToAbout: 'Scroll to About',
   },
   hero: {
-    tagline: 'All things **software, web, design & media**.',
+    tagline: 'Media student, software engineer',
     primaryCta: 'View projects',
     secondaryCta: 'Find me',
     portrait: 'Portrait',
@@ -67,9 +72,19 @@ const en = {
         },
       ] as [TimelineEntry, TimelineEntry, TimelineEntry],
     },
+    stack: {
+      title: 'Tech Stack',
+      note: "Technologies and tools I've worked with the most",
+      rows: [
+        { category: 'Languages', items: 'Python, Java, HTML, CSS, JavaScript' },
+        { category: 'DevOps & Tools', items: 'Git, GitHub, VS Code, Docker' },
+        { category: 'AI Tools', items: 'Google Antigravity, Claude Code, GitHub Copilot, Cursor' },
+      ] as [TechStackRow, TechStackRow, TechStackRow],
+    },
   },
   projects: {
     title: 'Projects',
+    previewPlaceholder: 'Project preview',
     thumbnail: 'Thumbnail',
     placeholderTitle: 'Project title',
     carousel: {
@@ -137,7 +152,7 @@ const de: Translation = {
     scrollToAbout: 'Zu „Über mich“ scrollen',
   },
   hero: {
-    tagline: 'Alles rund um **Software, Web, Design & Medien**.',
+    tagline: 'Medienstudent, Softwareentwickler',
     primaryCta: 'Projekte ansehen',
     secondaryCta: 'Finde mich',
     portrait: 'Porträt',
@@ -167,9 +182,19 @@ const de: Translation = {
         },
       ],
     },
+    stack: {
+      title: 'Tech Stack',
+      note: 'Technologien und Tools, mit denen ich am meisten gearbeitet habe',
+      rows: [
+        { category: 'Sprachen', items: 'Python, Java, HTML, CSS, JavaScript' },
+        { category: 'DevOps & Tools', items: 'Git, GitHub, VS Code, Docker' },
+        { category: 'KI-Tools', items: 'Google Antigravity, Claude Code, GitHub Copilot, Cursor' },
+      ],
+    },
   },
   projects: {
     title: 'Projekte',
+    previewPlaceholder: 'Projektvorschau',
     thumbnail: 'Vorschaubild',
     placeholderTitle: 'Projekttitel',
     carousel: {

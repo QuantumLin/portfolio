@@ -1,79 +1,146 @@
+import claudeCodeIcon from '../assets/icons/claude-code.svg'
+import cursorIcon from '../assets/icons/cursor.svg'
+import dockerIcon from '../assets/icons/docker.svg'
+import gitIcon from '../assets/icons/git.svg'
+import githubIcon from '../assets/icons/github.svg'
+import javaIcon from '../assets/icons/java.svg'
+import pythonIcon from '../assets/icons/python.svg'
+import reactIcon from '../assets/icons/react.svg'
+import typescriptIcon from '../assets/icons/typescript.svg'
+import spherexSpectrum from '../assets/projects/spherex-spectrum.jpg'
+import spherexViewer from '../assets/projects/spherex-viewer.png'
 import type { Localized } from '../i18n/translations.ts'
 
-/** Texts of a project card / project window. */
-export type ProjectContent = {
-  title: Localized
-  /** Project type · period · team size */
-  meta: Localized
-  /** What the project is about (30–50 words). */
-  description: Localized
-  /** My personal contribution (15–35 words). */
-  role: Localized
-  /** Most relevant technologies I used (3–6). */
-  tech: string[]
+export type ProjectLink = {
+  label: Localized
+  display: string
+  href: string
+}
+
+export type ProjectTech = {
+  name: string
+  icon: string
+}
+
+export type ProjectImage = {
+  src: string
+  alt: Localized
 }
 
 export type Project = {
   id: string
-  /** Number of slideshow images (placeholder frames until real images exist). */
-  imageCount: number
-  /** `undefined` = placeholder card without real content yet. */
-  content?: ProjectContent
+  year: string
+  title: Localized
+  description: Localized
+  role: Localized
+  takeaway: Localized
+  links?: ProjectLink[]
+  tech: ProjectTech[]
+  images?: ProjectImage[]
+  /** Number of placeholder frames to show when `images` is empty/omitted (for sample projects). */
+  placeholderCount?: number
 }
 
 export const projects: Project[] = [
   {
-    // Sources: sac-challenger5/README.md, frontend/README.md, frontend/FRONTEND.md,
-    // docker-compose.yml, frontend/Dockerfile; role confirmed by Daniel.
-    id: 'challenger5',
-    imageCount: 3,
-    content: {
-      title: {
-        // \u00a0 = no-break space: keeps the dash next to the project name when the title wraps
-        de: 'Challenger5\u00a0– SPHEREx-Himmelsviewer',
-        en: 'Challenger5\u00a0– SPHEREx Sky Viewer',
-      },
-      meta: {
-        de: 'Hackathon-Teamprojekt (NASA Space Apps Challenge) · 2026 · 4 Personen',
-        en: 'Hackathon team project (NASA Space Apps Challenge) · 2026 · 4 people',
-      },
-      description: {
-        de: 'Weboberfläche für die NASA Space Apps Challenge 2026, mit der sich Himmelsaufnahmen der SPHEREx-Mission erkunden lassen. Zu einem gesuchten Himmelsobjekt werden Aufnahmen verschiedener Beobachtungszeitpunkte nacheinander gezeigt, sodass bewegte oder in ihrer Helligkeit veränderliche Objekte leicht erkennbar werden.',
-        en: 'A web interface, built for the NASA Space Apps Challenge 2026, for exploring sky images from the SPHEREx mission. For a searched object, it shows images from different observation dates one after another, so objects that move or change in brightness are easy to spot.',
-      },
-      role: {
-        de: 'Ich habe das gesamte Frontend umgesetzt: einen Vollbild-Viewer mit Zeit- und Wellenlängenreglern, die Objektsuche mit Vorschlägen und Verlauf, eine Ansicht für Differenzbilder, das responsive Design, die Anbindung an die Backend-API und das Docker-Setup.',
-        en: 'I built the entire frontend: a full-screen viewer with time and wavelength sliders, object search with suggestions and history, a view for difference images, the responsive design, the backend API connection and the Docker setup.',
-      },
-      tech: ['Angular', 'TypeScript', 'SCSS', 'RxJS', 'Vitest', 'Docker'],
+    id: 'planet-x-spherex',
+    year: '2026',
+    title: {
+      en: 'Planet X & SPHEREx',
+      de: 'Planet X & SPHEREx',
     },
+    description: {
+      en: 'A **web tool** for NASA Space Apps Challenge 2026 that turns SPHEREx sky images into an animated sequence to spot moving objects and variable stars.',
+      de: 'Ein **Web-Tool** für die NASA Space Apps Challenge 2026, das SPHEREx-Himmelsaufnahmen in eine animierte Sequenz verwandelt, um bewegte Objekte und veränderliche Sterne sichtbar zu machen.',
+    },
+    role: {
+      en: 'It is built using a Python/FastAPI backend with a PostgreSQL cache in Docker to fetch NASA sky images and to display on an Angular frontend. In our 4-man team, I developed the frontend. Building the interactive viewer, coordinate search, and time/wavelength controls.',
+      de: 'Es nutzt ein Python/FastAPI-Backend mit einem PostgreSQL-Cache in Docker, um NASA-Himmelsbilder abzurufen und in einem Angular-Frontend darzustellen. In unserem 4er-Team habe ich das Frontend entwickelt – inklusive interaktivem Viewer, Koordinatensuche sowie Zeit- und Wellenlängensteuerung.',
+    },
+    takeaway: {
+      en: 'With only about 1.5 days for the event, things like **teamwork**, **pre-planning** and spontaneous **problem solving** felt especially important. One instance was the sudden outage of NASA servers, which we hotfixed with a built-in cache and sample image data to keep it going. Learning more about **Git** and **GitHub** also felt much more rewarding due to its significance for our team and workflow.',
+      de: 'Bei nur rund 1,5 Tagen für das Event waren **Teamwork**, **Vorplanung** und spontanes **Problemlösen** besonders wichtig. Ein Beispiel war der plötzliche Ausfall der NASA-Server, den wir mit einem eingebauten Cache und Beispielbildern kurzfristig abgefangen haben. Auch **Git** und **GitHub** noch besser zu lernen, fühlte sich durch die direkte Bedeutung für Team und Workflow umso lohnender an.',
+    },
+    links: [
+      {
+        label: { en: 'Repository:', de: 'Repository:' },
+        display: 'github.com/ngydc/sac-challenger5',
+        href: 'https://github.com/ngydc/sac-challenger5',
+      },
+    ],
+    tech: [
+      { name: 'Docker', icon: dockerIcon },
+      { name: 'Git', icon: gitIcon },
+      { name: 'GitHub', icon: githubIcon },
+      { name: 'Claude Code', icon: claudeCodeIcon },
+    ],
+    images: [
+      {
+        src: spherexViewer,
+        alt: {
+          en: "Planet X & SPHEREx blink viewer showing Barnard's Star",
+          de: 'Planet X & SPHEREx Blink-Viewer mit Barnards Pfeilstern',
+        },
+      },
+      {
+        src: spherexSpectrum,
+        alt: {
+          en: 'SPHEREx multi-detector difference map and pixel spectrum',
+          de: 'SPHEREx Multi-Detektor-Differenzkarte und Pixelspektrum',
+        },
+      },
+    ],
   },
   {
-    // Sources: MidiAnalysis/README.md, docs/features.md, docs/architecture.md,
-    // docs/analysis.md, docs/video-export.md, git history (Nov 2026);
-    // solo project, developed with Claude Code (confirmed by Daniel).
-    id: 'midi-analysis',
-    imageCount: 3,
-    content: {
-      title: {
-        de: 'MIDI Analysis – Neon-Overlays für Klaviervideos',
-        en: 'MIDI Analysis – Neon Overlays for Piano Videos',
-      },
-      meta: {
-        de: 'Eigenprojekt · 2026 · 1 Person, KI-gestützt (Claude Code)',
-        en: 'Personal project · 2026 · solo, AI-assisted (Claude Code)',
-      },
-      description: {
-        de: 'Webanwendung, die MIDI-Dateien musikalisch analysiert, von Tonart und Akkorden bis zu Motiven und Abschnitten, und die Ergebnisse als transparente Neon-Overlays für Piano-Visualizer-Videos exportiert, etwa für den Schnitt in DaVinci Resolve. Spielerische Elemente wie Achievements, ein Endgegner und ein „Song Wrapped“-Abspann machen die Analyse anschaulich.',
-        en: 'A web app that analyses MIDI files musically, from key and chords to motifs and sections, and exports the results as transparent neon overlays for piano visualizer videos, e.g. for editing in DaVinci Resolve. Playful elements such as achievements, a boss fight and a “Song Wrapped” outro make the analysis easy to follow.',
-      },
-      role: {
-        de: 'Alleiniges Eigenprojekt: Ich habe die Anwendung KI-gestützt mit Claude Code entwickelt, von der Idee bis zur fertigen Version: Backend mit Musikanalyse und Video-Rendering, Frontend mit synchroner Live-Vorschau und das Docker-Setup.',
-        en: 'A solo personal project: I developed the app with AI assistance using Claude Code, from the idea to the finished version: a backend for music analysis and video rendering, a frontend with a synchronised live preview, and the Docker setup.',
-      },
-      tech: ['Python', 'FastAPI', 'NumPy', 'ffmpeg', 'React', 'TypeScript'],
+    id: 'sample-project-2',
+    year: '2026',
+    title: {
+      en: 'Sample Project 2',
+      de: 'Beispielprojekt 2',
     },
+    description: {
+      en: 'A placeholder entry for a **web application** project. Replace this copy with a concise summary of what the project does and why it exists.',
+      de: 'Ein Platzhalter für ein **Webanwendungs**-Projekt. Ersetze diesen Text durch eine kurze Beschreibung, was das Projekt macht und wofür es gedacht ist.',
+    },
+    role: {
+      en: 'Describe the architecture and your personal contribution here — for example frontend development, UI/UX decisions, and deployment setup.',
+      de: 'Beschreibe hier die Architektur und deinen persönlichen Beitrag – etwa Frontend-Entwicklung, UI/UX-Entscheidungen und Deployment.',
+    },
+    takeaway: {
+      en: 'Share what you learned, any **challenges** you ran into, and how you solved them. Add a live link or repository below once ready.',
+      de: 'Teile hier, was du gelernt hast, welche **Herausforderungen** auftraten und wie du sie gelöst hast. Links zum Live-Projekt oder Repository kannst du unten ergänzen.',
+    },
+    tech: [
+      { name: 'React', icon: reactIcon },
+      { name: 'TypeScript', icon: typescriptIcon },
+      { name: 'GitHub', icon: githubIcon },
+    ],
+    placeholderCount: 1,
   },
-  { id: 'project-3', imageCount: 3 },
-  { id: 'project-4', imageCount: 3 },
+  {
+    id: 'sample-project-3',
+    year: '2025',
+    title: {
+      en: 'Sample Project 3',
+      de: 'Beispielprojekt 3',
+    },
+    description: {
+      en: 'A placeholder entry for a **software or automation** project. Swap in your real project overview, goals, and key features.',
+      de: 'Ein Platzhalter für ein **Software- oder Automatisierungs**-Projekt. Ersetze ihn durch deine echte Projektübersicht, Ziele und wichtigsten Features.',
+    },
+    role: {
+      en: 'Outline the tools and stack involved alongside the parts you designed, implemented, or integrated.',
+      de: 'Skizziere hier die genutzten Tools und den Stack sowie die Teile, die du entworfen, umgesetzt oder integriert hast.',
+    },
+    takeaway: {
+      en: 'Summarize the **impact** of the project and what stuck with you most while building it.',
+      de: 'Fasse hier die **Wirkung** des Projekts zusammen und was dir beim Bauen am meisten in Erinnerung geblieben ist.',
+    },
+    tech: [
+      { name: 'Python', icon: pythonIcon },
+      { name: 'Java', icon: javaIcon },
+      { name: 'Cursor', icon: cursorIcon },
+    ],
+    placeholderCount: 1,
+  },
 ]

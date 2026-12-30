@@ -102,6 +102,35 @@ function AboutSection() {
                 </LangStack>
               </Reveal>
             </div>
+
+            {/* Tech Stack (from the PDF portfolio) */}
+            <div className="mx-auto mt-10 max-w-3xl md:mt-12">
+              <Reveal delay={0.22}>
+                <h3 className="text-label font-semibold text-teal-deep">
+                  {t.about.stack.title}
+                </h3>
+                <LangStack className="mt-2">
+                  {(tr) => (
+                    <>
+                      <p className="text-sm text-muted/80">{tr.about.stack.note}</p>
+                      <dl className="mt-4 grid gap-3">
+                        {tr.about.stack.rows.map((row) => (
+                          <div
+                            key={row.category}
+                            className="grid grid-cols-1 gap-y-0.5 sm:grid-cols-[9.5rem_1fr] sm:items-baseline sm:gap-x-4"
+                          >
+                            <dt className="font-sans text-xs font-semibold tracking-wider text-teal-deep sm:text-sm sm:tracking-normal">
+                              {row.category}
+                            </dt>
+                            <dd className="text-base leading-relaxed text-ivory">{row.items}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </>
+                  )}
+                </LangStack>
+              </Reveal>
+            </div>
           </div>
         </Grid>
       </Container>
