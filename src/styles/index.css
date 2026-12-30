@@ -52,8 +52,8 @@
   --text-display: clamp(3rem, 1.6rem + 6.4vw, 7.5rem);
   --text-display--line-height: 0.95;
   --text-display--letter-spacing: -0.02em;
-  --text-heading: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
-  --text-heading--line-height: 1.05;
+  --text-heading: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  --text-heading--line-height: 1.1;
   --text-heading--letter-spacing: -0.015em;
 
   /* Layout */
@@ -102,33 +102,6 @@
     -webkit-box-decoration-break: clone;
   }
 
-  /* Hero background: layered galaxy glows matching the PDF portfolio */
-  .bg-hero-mesh {
-    background-color: var(--color-galaxy-deep);
-    background-image:
-      radial-gradient(ellipse 60% 40% at 95% 5%, color-mix(in oklab, var(--color-violet) 22%, transparent), transparent 70%),
-      radial-gradient(ellipse 55% 36% at 5% 95%, color-mix(in oklab, var(--color-teal) 13%, transparent), transparent 70%),
-      linear-gradient(165deg, var(--color-galaxy-deep) 35%, var(--color-galaxy) 100%);
-  }
-
-  /* Dark section surface matching the PDF .page gradient */
-  .bg-ivory-wash {
-    background-color: var(--color-galaxy-deep);
-    background-image:
-      radial-gradient(ellipse 60% 32% at 100% 0%, color-mix(in oklab, var(--color-violet) 20%, transparent), transparent 70%),
-      radial-gradient(ellipse 55% 30% at 0% 100%, color-mix(in oklab, var(--color-teal) 11%, transparent), transparent 70%),
-      linear-gradient(165deg, var(--color-galaxy-deep) 35%, var(--color-galaxy) 100%);
-  }
-
-  /* Mirrored variant for alternating sections */
-  .bg-ivory-wash-flip {
-    background-color: var(--color-galaxy-deep);
-    background-image:
-      radial-gradient(ellipse 60% 32% at 0% 0%, color-mix(in oklab, var(--color-teal) 11%, transparent), transparent 70%),
-      radial-gradient(ellipse 55% 30% at 100% 100%, color-mix(in oklab, var(--color-violet) 20%, transparent), transparent 70%),
-      linear-gradient(195deg, var(--color-galaxy) 0%, var(--color-galaxy-deep) 65%);
-  }
-
   /* Divider line that fades out to the left (mirror it with -scale-x-100 for the right half).
      Stays at about half strength for a while, so the line remains visible towards the edge. */
   .bg-divider-fade {
@@ -162,6 +135,7 @@
 
 @layer base {
   html {
+    background-color: var(--color-galaxy-deep);
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
@@ -189,12 +163,26 @@
   }
 
   body {
-    background-color: var(--color-galaxy-deep);
+    background-color: transparent;
     font-family: var(--font-sans);
     color: var(--color-ivory);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Single continuous background gradient matching the PDF portfolio */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--color-galaxy-deep);
+    background-image:
+      radial-gradient(ellipse 60% 32% at 100% 0%, color-mix(in oklab, var(--color-violet) 20%, transparent), transparent 70%),
+      radial-gradient(ellipse 55% 30% at 0% 100%, color-mix(in oklab, var(--color-teal) 11%, transparent), transparent 70%),
+      linear-gradient(165deg, var(--color-galaxy-deep) 35%, var(--color-galaxy) 100%);
   }
 
   h1,

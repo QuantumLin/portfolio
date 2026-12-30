@@ -1,6 +1,5 @@
 import { motion } from 'motion/react'
 import avatarImg from '../assets/avatar.png'
-import HeroBackdrop from '../components/decor/HeroBackdrop.tsx'
 import Container from '../components/layout/Container.tsx'
 import Grid from '../components/layout/Grid.tsx'
 import Button from '../components/ui/Button.tsx'
@@ -27,10 +26,8 @@ function HeroSection() {
     <section
       id="home"
       aria-labelledby="home-title"
-      className="relative isolate flex min-h-dvh items-center overflow-hidden bg-galaxy-deep pt-[calc(var(--spacing-nav)+3rem)] pb-20 lg:pt-[calc(var(--spacing-nav)+4rem)]"
+      className="relative isolate flex min-h-dvh items-center overflow-hidden pt-[calc(var(--spacing-nav)+3rem)] pb-20 lg:pt-[calc(var(--spacing-nav)+4rem)]"
     >
-      <HeroBackdrop />
-
       <Container>
         {/* Columns 2–7 (text) and 8–11 (avatar): one empty column on each side keeps the pair centered */}
         <Grid className="items-center gap-y-16">

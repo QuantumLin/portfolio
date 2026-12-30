@@ -20,7 +20,7 @@ function LegalPage({ page }: LegalPageProps) {
   const doc = getLegalDocument(page, lang, contact)
 
   return (
-    <div className="flex min-h-dvh flex-col bg-galaxy-deep">
+    <div className="flex min-h-dvh flex-col">
       <header className="border-b border-line/70">
         <Container className="flex h-(--spacing-nav) items-center justify-between">
           <Logo href="./" />

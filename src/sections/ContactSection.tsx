@@ -1,4 +1,3 @@
-import SectionDivider from '../components/decor/SectionDivider.tsx'
 import Container from '../components/layout/Container.tsx'
 import Grid from '../components/layout/Grid.tsx'
 import Section from '../components/layout/Section.tsx'
@@ -50,19 +49,21 @@ function ContactSection() {
     // the navigation can put its top edge right below the navbar. lvh = largest
     // viewport height (mobile address bar hidden), so it also holds on phones.
     // --footer-height is set by the Footer component.
-    <Section id="contact" tone="ivory" compact>
-      <SectionDivider />
+    <Section id="contact" compact>
       <Container>
-        <Grid className="items-center gap-y-12">
-          <Reveal className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-5 lg:col-start-2">
+        <Grid className="items-center gap-y-8 lg:gap-y-10">
+          <Reveal className="col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-2">
             <SectionHeading id="contact" title={t.contact.title} />
-            <LangStack className="mt-6" itemClassName="self-center">
+          </Reveal>
+
+          <Reveal delay={0.06} className="col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-2">
+            <LangStack itemClassName="self-center">
               {(tr) => <p className="text-base leading-relaxed text-muted md:text-lg">{tr.contact.intro}</p>}
             </LangStack>
           </Reveal>
 
           {channels.length > 0 && (
-            <Reveal delay={0.1} className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-5 lg:col-start-7 xl:col-span-4 xl:col-start-8">
+            <Reveal delay={0.1} className="col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-7 xl:col-span-4 xl:col-start-8">
               <ul className="divide-y divide-line border-y border-line">
                 {channels.map(({ key, href, display, external }) => (
                   <li key={key}>

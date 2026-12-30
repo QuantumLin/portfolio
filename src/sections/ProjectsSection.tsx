@@ -1,6 +1,6 @@
 import { useCallback, useState, type KeyboardEvent } from 'react'
-import SectionDivider from '../components/decor/SectionDivider.tsx'
 import Container from '../components/layout/Container.tsx'
+import Grid from '../components/layout/Grid.tsx'
 import Section from '../components/layout/Section.tsx'
 import ProjectCard from '../components/ui/ProjectCard.tsx'
 import ProjectModal from '../components/ui/ProjectModal.tsx'
@@ -62,13 +62,13 @@ function ProjectsSection() {
   const activeProject = projects[activeIndex]
 
   return (
-    <Section id="projects" tone="ivory-flip" compact>
-      <SectionDivider />
-
+    <Section id="projects" compact>
       <Container>
-        <Reveal>
-          <SectionHeading id="projects" title={t.projects.title} />
-        </Reveal>
+        <Grid>
+          <Reveal className="col-span-4 md:col-span-8 lg:col-span-10 lg:col-start-2">
+            <SectionHeading id="projects" title={t.projects.title} />
+          </Reveal>
+        </Grid>
       </Container>
 
       <Reveal delay={0.08} className="mt-8 lg:mt-12">
