@@ -1,3 +1,4 @@
+import SectionDivider from '../components/decor/SectionDivider.tsx'
 import Container from '../components/layout/Container.tsx'
 import Grid from '../components/layout/Grid.tsx'
 import Section from '../components/layout/Section.tsx'
@@ -18,7 +19,8 @@ function AboutSection() {
   const { t } = useLanguage()
 
   return (
-    <Section id="about" tone="purple-pink" compact className="min-h-[90vh] lg:min-h-[100vh] flex flex-col justify-center">
+    <Section id="about" tone="ivory" compact className="min-h-[90vh] lg:min-h-[100vh] flex flex-col justify-center">
+      <SectionDivider />
       <Container>
         <Grid>
           <div className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-8 lg:col-start-3">
@@ -33,7 +35,7 @@ function AboutSection() {
                 <span>{t.about.timeline.title}</span>
                 <span
                   aria-hidden
-                  className="h-[1.5px] flex-1 bg-linear-to-r from-violet/75 via-pink-400/25 to-transparent"
+                  className="h-[1.5px] flex-1 bg-linear-to-r from-violet/75 via-violet/15 to-transparent"
                 />
               </h3>
             </Reveal>
@@ -60,16 +62,16 @@ function AboutSection() {
                           <span
                             className={`mt-[0.3rem] sm:mt-[0.45rem] size-2.5 shrink-0 rounded-full transition-colors duration-300 motion-reduce:transition-none ${
                               isLast
-                                ? 'bg-violet ring-4 ring-violet/35 shadow-[0_0_10px_rgba(124,92,255,0.65)] group-hover:bg-pink-400 group-hover:ring-pink-400/30'
-                                : 'bg-violet ring-4 ring-violet/25 group-hover:bg-pink-400/90 group-hover:ring-pink-400/25'
+                                ? 'bg-violet ring-4 ring-violet/35 shadow-[0_0_10px_rgba(124,92,255,0.65)] group-hover:bg-teal-deep group-hover:ring-teal-deep/30'
+                                : 'bg-violet ring-4 ring-violet/25 group-hover:bg-teal-deep/90 group-hover:ring-teal-deep/25'
                             }`}
                           />
-                          {!isLast && <span className="mt-2 mb-0.5 w-px flex-1 bg-violet/35" />}
+                          {!isLast && <span className="mt-2 mb-0.5 w-px flex-1 bg-line" />}
                         </div>
 
                         {/* Milestone description */}
                         <div
-                          className={`col-start-2 row-start-2 min-w-0 text-base leading-relaxed text-pink-100/90 sm:col-start-3 sm:row-start-1 ${
+                          className={`col-start-2 row-start-2 min-w-0 text-base leading-relaxed text-muted sm:col-start-3 sm:row-start-1 ${
                             isLast ? '' : 'pb-7 sm:pb-8'
                           }`}
                         >
@@ -89,15 +91,15 @@ function AboutSection() {
             </ol>
 
             {/* About me text (below the timeline) */}
-            <div className="mt-10 border-t border-pink-500/20 pt-10 md:mt-12 md:pt-12">
+            <div className="mt-10 border-t border-line/70 pt-10 md:mt-12 md:pt-12">
               <Reveal delay={0.18}>
                 <LangStack>
                   {(tr) => (
                     <>
-                      <p className="font-display text-xl leading-snug font-medium text-pink-200 md:text-2xl">
+                      <p className="font-display text-xl leading-snug font-medium text-ivory md:text-2xl">
                         {tr.about.lead}
                       </p>
-                      <div className="mt-5 space-y-4 text-base leading-relaxed text-pink-100/90 md:text-[1.0625rem]">
+                      <div className="mt-5 space-y-4 text-base leading-relaxed text-muted md:text-[1.0625rem]">
                         {tr.about.paragraphs.map((paragraph) => (
                           <p key={paragraph}>
                             <RichText text={paragraph} />

@@ -1,23 +1,24 @@
 import { motion } from 'motion/react'
+import avatarImg from '../assets/avatar.png'
 import HeroBackdrop from '../components/decor/HeroBackdrop.tsx'
-import { HeroSplitStacked } from '../components/decor/HeroSplit.tsx'
 import Container from '../components/layout/Container.tsx'
 import Grid from '../components/layout/Grid.tsx'
 import Button from '../components/ui/Button.tsx'
+import ContactIcon from '../components/ui/ContactIcon.tsx'
 import LangLabel from '../components/ui/LangLabel.tsx'
 import LangStack from '../components/ui/LangStack.tsx'
-import { PlaceholderMedia } from '../components/ui/Placeholder.tsx'
 import RichText from '../components/ui/RichText.tsx'
+import { contact } from '../data/contact.ts'
 import { useLanguage } from '../i18n/languageContext.ts'
 import { localized } from '../i18n/translations.ts'
+import { externalLinkProps } from '../utils/links.ts'
 import { EASE_OUT } from '../utils/motion.ts'
 
 const primaryCta = localized((t) => t.hero.primaryCta)
-const secondaryCta = localized((t) => t.hero.secondaryCta)
 
 /**
- * Start screen: name, tagline and buttons on the left, portrait on the right
- * (stacked on phones/tablets). Fills at least the whole screen.
+ * Start screen: name, tagline, primary button and contact icon links on the left,
+ * clean avatar on the right (stacked on phones/tablets). Fills at least the whole screen.
  */
 function HeroSection() {
   const { t } = useLanguage()
@@ -31,7 +32,7 @@ function HeroSection() {
       <HeroBackdrop />
 
       <Container>
-        {/* Columns 2–7 (text) and 8–11 (portrait): one empty column on each side keeps the pair centered */}
+        {/* Columns 2–7 (text) and 8–11 (avatar): one empty column on each side keeps the pair centered */}
         <Grid className="items-center gap-y-16">
           <motion.div
             className="relative col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-2"
@@ -39,8 +40,6 @@ function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT }}
           >
-            <HeroSplitStacked />
-
             {/* Block as wide as the widest tagline of ALL languages, so the name sits at the
                 same position in every language; the active tagline is centered below it
                 (from md – phones stay left-aligned because the tagline wraps there). */}
@@ -59,61 +58,59 @@ function HeroSection() {
                 )}
               </LangStack>
 
-              {/* Each label is as wide as its longest translation (LangLabel),
-                  so the buttons sit at the same spot in every language. */}
-              <div className="mt-12 flex flex-wrap gap-4 md:justify-center">
+              {/* Primary CTA + Email / GitHub icon links */}
+              <div className="mt-12 flex flex-wrap items-center gap-4 md:justify-center">
                 <Button href="#projects">
                   <LangLabel text={primaryCta} />
                 </Button>
-                <Button href="#contact" variant="outline">
-                  <LangLabel text={secondaryCta} />
-                </Button>
+                <ul aria-label={t.nav.contact} className="flex items-center gap-3">
+                  {contact.email && (
+                    <li>
+                      <a
+                        href={`mailto:${contact.email}`}
+                        aria-label={`${t.contact.channels.email}: ${contact.email}`}
+                        title={contact.email}
+                        className="grid size-12 place-items-center rounded-full border border-violet/40 bg-galaxy/80 text-ivory transition duration-300 motion-reduce:transition-none hover:-translate-y-0.5 hover:border-teal hover:bg-violet/25 hover:text-teal-deep"
+                      >
+                        <ContactIcon channel="email" className="size-5" />
+                      </a>
+                    </li>
+                  )}
+                  {contact.github && (
+                    <li>
+                      <a
+                        href={contact.github}
+                        {...externalLinkProps}
+                        aria-label={`${t.contact.channels.github}: ${contact.github}`}
+                        title={contact.github}
+                        className="grid size-12 place-items-center rounded-full border border-violet/40 bg-galaxy/80 text-ivory transition duration-300 motion-reduce:transition-none hover:-translate-y-0.5 hover:border-teal hover:bg-violet/25 hover:text-teal-deep"
+                      >
+                        <ContactIcon channel="github" className="size-5" />
+                      </a>
+                    </li>
+                  )}
+                </ul>
               </div>
             </div>
           </motion.div>
 
           <motion.div
             className="col-span-4 md:col-span-6 md:col-start-2 lg:col-span-4 lg:col-start-8"
-            initial={{ opacity: 0, y: 32, rotate: 0 }}
-            animate={{ opacity: 1, y: 0, rotate: 2 }}
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.15, ease: EASE_OUT }}
           >
-            <Portrait label={t.hero.portrait} />
+            <img
+              src={avatarImg}
+              alt={t.hero.portrait}
+              className="mx-auto w-full max-w-60 sm:max-w-72 lg:max-w-sm object-contain drop-shadow-[0_16px_32px_rgba(15,13,26,0.45)]"
+            />
           </motion.div>
         </Grid>
       </Container>
 
       <ScrollArrow label={t.a11y.scrollToAbout} />
     </section>
-  )
-}
-
-/** Portrait (placeholder for now) with a static orbit, an offset frame and a "</> Dev" sticker. */
-function Portrait({ label }: { label: string }) {
-  return (
-    <div className="relative mx-auto max-w-56 sm:max-w-64 lg:max-w-xs">
-      {/* Orbit: dashed ring with two planets behind the portrait. Static on purpose –
-          a rotating ring this large is expensive to redraw without GPU acceleration. */}
-      <div
-        aria-hidden
-        className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[150%] -translate-1/2 rotate-45 rounded-full border border-dashed border-violet/35"
-      >
-        {/* 14.6 % = where the ring's 45° diagonal meets the circle (50 % − 50 % / √2) */}
-        <span className="absolute top-[14.6%] left-[14.6%] size-4 -translate-1/2 rounded-full bg-teal shadow-[0_0_0_6px] shadow-teal/15" />
-        <span className="absolute right-[14.6%] bottom-[14.6%] size-2.5 translate-1/2 rounded-full bg-violet" />
-      </div>
-
-      {/* Offset frame, rotated against the image */}
-      <div aria-hidden className="absolute inset-0 translate-x-4 translate-y-4 -rotate-5 rounded-3xl border-2 border-teal/60" />
-
-      <div className="relative rounded-3xl bg-galaxy p-2 shadow-2xl shadow-galaxy/15 ring-1 ring-galaxy/10">
-        <PlaceholderMedia label={label} className="aspect-4/5 rounded-[1.25rem]" />
-      </div>
-
-      <div className="absolute -bottom-6 -left-6 -rotate-8 rounded-xl bg-galaxy px-4 py-3 font-sans text-xs font-semibold tracking-[0.2em] text-bright uppercase shadow-lg shadow-galaxy/30">
-        <span className="text-teal-soft">{'</>'}</span> Dev
-      </div>
-    </div>
   )
 }
 

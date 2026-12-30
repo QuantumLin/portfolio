@@ -33,8 +33,8 @@ export const contact: ContactDetails = {
   name: env(import.meta.env.VITE_CONTACT_NAME) ?? 'Daniel Dang',
   street: env(import.meta.env.VITE_CONTACT_STREET),
   city: env(import.meta.env.VITE_CONTACT_CITY),
-  email: env(import.meta.env.VITE_CONTACT_EMAIL),
+  email: 'dd077@hdm-stuttgart.de',
   phone: env(import.meta.env.VITE_CONTACT_PHONE),
-  github: env(import.meta.env.VITE_CONTACT_GITHUB),
+  github: env(import.meta.env.VITE_CONTACT_GITHUB) ?? 'https://github.com/QuantumLin',
   linkedin: env(import.meta.env.VITE_CONTACT_LINKEDIN),
 }

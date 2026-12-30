@@ -20,23 +20,18 @@
   --color-sand-deep: #1e1a35;
 
   /* Home: dark galaxy panel */
-  --color-hero-panel-from: var(--color-galaxy);
-  --color-hero-panel-to: #12101c;
-
-  /* Purple / Pink theme accents */
-  --color-pink-soft: #f472b6;
-  --color-pink-bright: #ec4899;
-  --color-fuchsia-soft: #e879f9;
+  --color-hero-panel-from: var(--color-galaxy-deep);
+  --color-hero-panel-to: #1d1831;
 
   /* Ink & lines */
   --color-ink: #faf9f6;
   --color-muted: #c8c3e0; /* brighter muted for better readability on dark */
   --color-bright: #ffffff; /* pure white for maximum contrast on dark */
-  --color-line: #2d264a;
+  --color-line: #3d3466;
 
   /* Accent family (galaxy) */
-  --color-galaxy: #1a162e;
-  --color-galaxy-deep: #0e0c1a;
+  --color-galaxy: #231e3b;
+  --color-galaxy-deep: #171426;
   --color-violet: #7c5cff;
   --color-teal: #00c9a7;
   /* Brighter teal for small text on dark */
@@ -107,51 +102,31 @@
     -webkit-box-decoration-break: clone;
   }
 
-  /* Hero background: layered galaxy glows over dark space base */
+  /* Hero background: layered galaxy glows matching the PDF portfolio */
   .bg-hero-mesh {
     background-color: var(--color-galaxy-deep);
     background-image:
-      radial-gradient(55% 60% at 90% 8%, color-mix(in oklab, var(--color-violet) 40%, transparent), transparent 70%),
-      radial-gradient(45% 50% at 68% 72%, color-mix(in oklab, var(--color-galaxy) 50%, transparent), transparent 70%),
-      radial-gradient(42% 52% at 62% 100%, color-mix(in oklab, var(--color-teal) 35%, transparent), transparent 70%),
-      linear-gradient(165deg, #0f0d1a 35%, #1a162e 100%);
+      radial-gradient(ellipse 60% 40% at 95% 5%, color-mix(in oklab, var(--color-violet) 22%, transparent), transparent 70%),
+      radial-gradient(ellipse 55% 36% at 5% 95%, color-mix(in oklab, var(--color-teal) 13%, transparent), transparent 70%),
+      linear-gradient(165deg, var(--color-galaxy-deep) 35%, var(--color-galaxy) 100%);
   }
 
-  /* Dark section surface: galaxy with subtle violet/teal wash */
+  /* Dark section surface matching the PDF .page gradient */
   .bg-ivory-wash {
-    background-color: var(--color-galaxy);
-    background-image: linear-gradient(
-      to bottom left,
-      color-mix(in oklab, var(--color-violet) 12%, transparent),
-      color-mix(in oklab, var(--color-teal) 10%, transparent)
-    );
+    background-color: var(--color-galaxy-deep);
+    background-image:
+      radial-gradient(ellipse 60% 32% at 100% 0%, color-mix(in oklab, var(--color-violet) 20%, transparent), transparent 70%),
+      radial-gradient(ellipse 55% 30% at 0% 100%, color-mix(in oklab, var(--color-teal) 11%, transparent), transparent 70%),
+      linear-gradient(165deg, var(--color-galaxy-deep) 35%, var(--color-galaxy) 100%);
   }
 
-  /* Mirrored variant for dark section directly below another one */
+  /* Mirrored variant for alternating sections */
   .bg-ivory-wash-flip {
     background-color: var(--color-galaxy-deep);
-    background-image: linear-gradient(
-      to bottom right,
-      color-mix(in oklab, var(--color-teal) 10%, transparent),
-      color-mix(in oklab, var(--color-violet) 12%, transparent)
-    );
-  }
-
-  /* Vibrant Purple/Pink section background washes */
-  .bg-purple-pink-wash {
-    background-color: #190926;
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in oklab, #d946ef 28%, transparent), transparent 70%),
-      radial-gradient(ellipse 60% 40% at 80% 100%, color-mix(in oklab, #ec4899 24%, transparent), transparent 70%),
-      linear-gradient(to bottom, #1f0b2f, #140720);
-  }
-
-  .bg-purple-pink-wash-flip {
-    background-color: #160722;
-    background-image:
-      radial-gradient(ellipse 70% 50% at 20% 0%, color-mix(in oklab, #ec4899 26%, transparent), transparent 70%),
-      radial-gradient(ellipse 70% 50% at 80% 80%, color-mix(in oklab, #a855f7 28%, transparent), transparent 70%),
-      linear-gradient(to bottom, #160722, #210a33);
+      radial-gradient(ellipse 60% 32% at 0% 0%, color-mix(in oklab, var(--color-teal) 11%, transparent), transparent 70%),
+      radial-gradient(ellipse 55% 30% at 100% 100%, color-mix(in oklab, var(--color-violet) 20%, transparent), transparent 70%),
+      linear-gradient(195deg, var(--color-galaxy) 0%, var(--color-galaxy-deep) 65%);
   }
 
   /* Divider line that fades out to the left (mirror it with -scale-x-100 for the right half).
