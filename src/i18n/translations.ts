@@ -6,6 +6,11 @@ export type Language = (typeof languages)[number]
 /** A text in every site language, e.g. `{ en: 'Projects', de: 'Projekte' }`. */
 export type Localized = Record<Language, string>
 
+export type TimelineEntry = {
+  period: string
+  text: string
+}
+
 /**
  * All user-facing copy. `en` defines the shape; `de` must match it exactly
  * (enforced by the `Translation` type).
@@ -42,23 +47,27 @@ const en = {
     title: 'About me',
     lead: "I'm Daniel Dang – part developer, part designer, part media maker.",
     paragraphs: [
-      'I trained in **[Your Field / Background]** and am now studying **[Your Degree / Field]** in [Your City] – adding design, image, sound and storytelling to the mix.',
-      'Every step of a project shapes the final result, so I care about how things look and feel as much as how they work. Take a look at my [projects](#projects) or [find me](#contact).',
+      "I'm currently in my second semester of **Audiovisual Media (B.Eng.)** at HdM Stuttgart. Before that, I started my IT internship in 2022 right as the AI boom took off, and quickly got into **AI-assisted and agentic coding**, combining my thoughts and ideas with AI speed.",
+      'As great as AI is, I still encourage learning **software engineering fundamentals**. They help you code with a clear goal, verify what AI generates, and get more out of it.',
+      "In my free time, I'm into video games, reading, piano, Japan, TCGs, and collecting figurines.",
     ],
     skillsTitle: 'Technical Skills',
-    facts: {
-      studying: {
-        label: 'Studying',
-        value: '[Your Degree / Field]',
-        detail: '[Your University / Institution]',
-        period: '[20XX – 20XX]',
-      },
-      background: {
-        label: 'Background',
-        value: '[Your Background / Field]',
-        detail: '[Your Qualification]',
-        period: '[20XX – 20XX]',
-      },
+    timeline: {
+      title: 'A brief timeline',
+      items: [
+        {
+          period: '– 2021',
+          text: '**Abitur** (German university entrance qualification) at Elisabeth-Selbert-Gymnasium.',
+        },
+        {
+          period: '2022 – 2025',
+          text: '**IT specialist in application development.** Internship at Heidler Strichcode GmbH in Wolfschlugen.',
+        },
+        {
+          period: '2026 – now',
+          text: '**Audiovisual media student** at Hochschule der Medien in Stuttgart.',
+        },
+      ] as [TimelineEntry, TimelineEntry, TimelineEntry],
     },
   },
   projects: {
@@ -140,24 +149,27 @@ const de: Translation = {
     title: 'Über mich',
     lead: 'Ich bin Daniel Dang – Entwickler, Designer und Medienmacher in einem.',
     paragraphs: [
-      'Nach meiner Ausbildung im Bereich **[Dein Fachbereich]** studiere ich jetzt **[Dein Studiengang]** in [Deine Stadt] – dazu kommen Gestaltung, Bild, Ton und Storytelling.',
-      'Jeder Schritt eines Projekts prägt das Endergebnis. Deshalb achte ich genauso darauf, wie etwas aussieht und sich anfühlt, wie darauf, dass es funktioniert. Schau dir meine [Projekte](#projects) an oder [nimm Kontakt auf](#contact).',
+      'Aktuell bin ich im zweiten Semester **Audiovisuelle Medien (B.Eng.)** an der HdM Stuttgart. Davor habe ich 2022 meine IT-Ausbildung gestartet – genau als der KI-Boom losging – und bin schnell ins **KI-gestützte und agentische Coding** eingestiegen, um meine Gedanken und Ideen mit dem Tempo von KI zu verbinden.',
+      'So stark KI auch ist, lege ich trotzdem jedem ans Herz, die **Grundlagen der Softwareentwicklung** zu lernen. Sie helfen dir, mit einem klaren Ziel zu programmieren, KI-Ergebnisse richtig zu prüfen und am Ende einfach mehr daraus herauszuholen.',
+      'In meiner Freizeit spiele ich gerne Videospiele und Klavier, lese und begeistere mich für Japan, TCGs und das Sammeln von Figuren.',
     ],
     skillsTitle: 'Technische Skills',
-    facts: {
-      studying: {
-        label: 'Studium',
-        value: '[Dein Studiengang / Fachbereich]',
-        detail: '[Deine Hochschule / Institution]',
-        period: '[20XX – 20XX]',
-      },
-      // \u00ad = soft hyphen: lets the long word break cleanly in narrow cards
-      background: {
-        label: 'Hintergrund',
-        value: '[Dein Fachbereich]',
-        detail: '[Deine Qualifikation]',
-        period: '[20XX – 20XX]',
-      },
+    timeline: {
+      title: 'Kurzer Werdegang',
+      items: [
+        {
+          period: '– 2021',
+          text: '**Abitur** am Elisabeth-Selbert-Gymnasium.',
+        },
+        {
+          period: '2022 – 2025',
+          text: '**Fachinformatiker für Anwendungsentwicklung.** Ausbildung bei der Heidler Strichcode GmbH in Wolfschlugen.',
+        },
+        {
+          period: '2026 – heute',
+          text: '**Studium Audiovisuelle Medien** an der Hochschule der Medien in Stuttgart.',
+        },
+      ],
     },
   },
   projects: {
