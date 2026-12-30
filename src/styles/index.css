@@ -1,7 +1,37 @@
-@import '@fontsource-variable/inter';
-/* "full" = all variable axes (wght, opsz, SOFT, WONK) */
-@import '@fontsource-variable/fraunces/full.css';
 @import 'tailwindcss';
+
+/* Self-hosted fonts from the PDF portfolio */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/outfit-600.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'GoogleSans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/google-sans-400.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'GoogleSans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/google-sans-500.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'GoogleSans';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('../assets/fonts/google-sans-600.ttf') format('truetype');
+}
 
 /* ==========================================================================
    Design tokens
@@ -10,7 +40,7 @@
    text-ivory; --text-heading → text-heading.
 
    Colors   Two muted off-whites for surfaces, one "galaxy" family for accents.
-   Type     Fraunces (headings) + Inter (text), fluid display sizes.
+   Type     Outfit (headings) + GoogleSans (text), fluid display sizes.
    Spacing  Tailwind's 4px scale, used in 8px steps (2, 4, 6, 8, 12, 16 …).
    ========================================================================== */
 @theme {
@@ -43,10 +73,8 @@
   --color-divider-accent: color-mix(in oklab, var(--color-violet), var(--color-teal) 40%);
 
   /* Fonts */
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Fraunces: soft, humanist serif. SOFT rounds the terminals and joins. */
-  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
-  --font-display--font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  --font-sans: 'GoogleSans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Fluid display sizes (min @ 360px → max @ ~1440px) */
   --text-display: clamp(3rem, 1.6rem + 6.4vw, 7.5rem);
@@ -81,11 +109,6 @@
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-  }
-
-  /* Fraunces "wonky" alternates (leaning n, h, m …) – reserved for the hero name */
-  .font-wonky {
-    font-variation-settings: 'SOFT' 100, 'WONK' 1;
   }
 
   /* Reusable text gradient for headline accents */
@@ -190,7 +213,6 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-variation-settings: var(--font-display--font-variation-settings);
     text-wrap: balance;
   }
 

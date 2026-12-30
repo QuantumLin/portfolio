@@ -42,7 +42,7 @@ function HeroSection() {
                 same position in every language; the active tagline is centered below it
                 (from md – phones stay left-aligned because the tagline wraps there). */}
             <div className="w-fit max-w-full">
-              <h1 id="home-title" className="font-wonky text-display font-semibold text-bright md:text-center">
+              <h1 id="home-title" className="text-display font-semibold text-bright md:text-center">
                 Daniel
                 <br />
                 Dang
